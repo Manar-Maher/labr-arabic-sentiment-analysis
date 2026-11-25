@@ -26,9 +26,15 @@ Both files contain `row_index`, `label`, and `text`. Use `text` as model input a
 
 **Known overlap.** The official test still contains 620 rows that exactly match a training record. Report this with the official test score. If the team also reports scores on test rows without known overlaps, evaluate every model on the same subset.
 
-## Cleaning and notebooks
+## Data cleaning
 
-The training export excludes 1,313 extra exact copies and three reviews that became empty after cleaning. It keeps one copy per record based on review ID, user ID, book ID, rating, and original text. The exports retain full review lengths and negation words and standardize decimals such as `٣٫٥` to `3.5`.
+- Standardize Unicode, whitespace, and common Arabic letter variants. Remove common vowel marks (tashkeel) and tatweel, and keep `ئ`.
+- Standardize Arabic-Indic and Persian digits to `0–9`. Preserve decimal values such as `٣٫٥` → `3.5` and replace other punctuation and symbols with spaces.
+- Shorten stretched Arabic words such as `رااائع` → `رائع` and collapse adjacent repeated words such as `رائع رائع` → `رائع`.
+- Keep full-length reviews and whole words, including negation such as `لا` and `ليس`.
+- Remove 1,313 extra exact training copies and three training reviews that became empty. An exact copy matches on review ID, user ID, book ID, rating, and original text. The test export includes every official test row.
+
+## Notebooks
 
 - [EDA notebook](labr_eda.ipynb) profiles the original reviews and official splits.
 - [Preprocessing and Naive Bayes notebook](labr_eda_preprocessing.ipynb) regenerates both files and includes the duplicate audit and a separate Naive Bayes duplicate study.
