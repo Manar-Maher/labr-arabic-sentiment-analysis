@@ -1,0 +1,187 @@
+{
+  "software": {
+    "pandas": "3.0.1",
+    "scikit_learn": "1.9.1"
+  },
+  "inputs": {
+    "training_pool": {
+      "rows": 39529,
+      "columns": [
+        "row_index",
+        "label",
+        "text"
+      ],
+      "missing_by_column": {
+        "row_index": 0,
+        "label": 0,
+        "text": 0
+      },
+      "blank_texts": 0,
+      "unique_row_indices": 39529,
+      "distinct_texts": 38733,
+      "duplicate_text_groups": 231,
+      "extra_duplicate_text_rows": 796,
+      "labels": {
+        "0": {
+          "count": 6367,
+          "share": 0.16107161830554784
+        },
+        "1": {
+          "count": 33162,
+          "share": 0.8389283816944522
+        }
+      }
+    },
+    "official_test": {
+      "rows": 10211,
+      "columns": [
+        "row_index",
+        "label",
+        "text"
+      ],
+      "missing_by_column": {
+        "row_index": 0,
+        "label": 0,
+        "text": 0
+      },
+      "blank_texts": 0,
+      "unique_row_indices": 10211,
+      "distinct_texts": 9980,
+      "duplicate_text_groups": 119,
+      "extra_duplicate_text_rows": 231,
+      "labels": {
+        "0": {
+          "count": 1670,
+          "share": 0.16354911370091077
+        },
+        "1": {
+          "count": 8541,
+          "share": 0.8364508862990893
+        }
+      }
+    }
+  },
+  "label_meanings": {
+    "0": "negative",
+    "1": "positive"
+  },
+  "split_method": {
+    "name": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "fold_index": 0,
+    "group_key": "exact cleaned text"
+  },
+  "datasets": {
+    "train": {
+      "rows": 31623,
+      "labels": {
+        "0": {
+          "count": 5094,
+          "share": 0.16108528602599373
+        },
+        "1": {
+          "count": 26529,
+          "share": 0.8389147139740063
+        }
+      }
+    },
+    "validation": {
+      "rows": 7906,
+      "labels": {
+        "0": {
+          "count": 1273,
+          "share": 0.16101694915254236
+        },
+        "1": {
+          "count": 6633,
+          "share": 0.8389830508474576
+        }
+      }
+    },
+    "test": {
+      "rows": 10211,
+      "labels": {
+        "0": {
+          "count": 1670,
+          "share": 0.16354911370091077
+        },
+        "1": {
+          "count": 8541,
+          "share": 0.8364508862990893
+        }
+      }
+    },
+    "test_no_text_overlap": {
+      "rows": 9314,
+      "labels": {
+        "0": {
+          "count": 1526,
+          "share": 0.16383938157612196
+        },
+        "1": {
+          "count": 7788,
+          "share": 0.836160618423878
+        }
+      }
+    }
+  },
+  "checks": {
+    "pairwise_row_index_overlaps": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "train_validation_identical_texts": 0,
+    "training_pool_rows_assigned_once": 39529,
+    "validation_share_of_training_pool": 0.20000505957651343,
+    "positive_share_delta_pp": {
+      "train": -0.0013667720445864617,
+      "validation": 0.005466915300544883
+    },
+    "positive_share_tolerance_pp": 1
+  },
+  "test_text_overlap": {
+    "comparison": "Exact cleaned text against the full training pool",
+    "matching_test_rows": 897,
+    "matching_share_of_official_test": 0.08784644011360297,
+    "distinct_matching_texts": 744,
+    "matching_labels": {
+      "0": {
+        "count": 144,
+        "share": 0.1605351170568562
+      },
+      "1": {
+        "count": 753,
+        "share": 0.8394648829431438
+      }
+    },
+    "test_rows_matching_train": 701,
+    "test_rows_matching_validation": 196,
+    "secondary_test_rows": 9314
+  },
+  "conflicting_text_labels": {
+    "training_pool": {
+      "text_groups": 10,
+      "rows": 51
+    },
+    "official_test": {
+      "text_groups": 2,
+      "rows": 14
+    },
+    "combined": {
+      "text_groups": 14,
+      "rows": 103
+    },
+    "visible_only_when_combining_sources": {
+      "text_groups": 3,
+      "rows": 6
+    }
+  },
+  "limitations": [
+    "Only exact cleaned-text matches are audited. Review IDs and original text are absent from the cleaned exports, and near-duplicates are untested.",
+    "The primary official test retains all known matches and conflicting labels.",
+    "The secondary test excludes any exact match to the entire training pool."
+  ]
+}
