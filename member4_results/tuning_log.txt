@@ -1,0 +1,366 @@
+16:01:26  [dt] loading shared TF-IDF features and ranking them with chi2 on train
+16:01:31  [dt] 0/300 trials already complete, running 300 more
+16:01:34  [dt] trial   1 (1/300)  val macro-F1 0.4879  best 0.4879  k= 20000  took     3s  elapsed   0.0 min
+16:01:35  [dt] trial   5 (2/300)  val macro-F1 0.5587  best 0.6310  k= 50000  took     3s  elapsed   0.1 min
+16:01:35  [dt] trial   3 (4/300)  val macro-F1 0.6310  best 0.6310  k=  2000  took     3s  elapsed   0.1 min
+16:01:35  [dt] trial   4 (4/300)  val macro-F1 0.5775  best 0.6310  k= 10000  took     3s  elapsed   0.1 min
+16:01:36  [dt] trial   6 (5/300)  val macro-F1 0.6407  best 0.6407  k=  5000  took     2s  elapsed   0.1 min
+16:01:38  [dt] trial   8 (6/300)  val macro-F1 0.4562  best 0.6407  k= 50000  took     3s  elapsed   0.1 min
+16:01:39  [dt] trial   7 (7/300)  val macro-F1 0.6450  best 0.6450  k=  2000  took     3s  elapsed   0.1 min
+16:01:39  [dt] trial  10 (10/300)  val macro-F1 0.6075  best 0.6562  k= 50000  took     2s  elapsed   0.1 min
+16:01:39  [dt] trial   9 (10/300)  val macro-F1 0.6222  best 0.6562  k= 20000  took     3s  elapsed   0.1 min
+16:01:39  [dt] trial   0 (10/300)  val macro-F1 0.6562  best 0.6562  k= 10000  took     8s  elapsed   0.1 min
+16:01:42  [dt] trial  14 (11/300)  val macro-F1 0.6349  best 0.6562  k= 10000  took     2s  elapsed   0.2 min
+16:01:42  [dt] trial  12 (12/300)  val macro-F1 0.5952  best 0.6562  k= 50000  took     3s  elapsed   0.2 min
+16:01:43  [dt] trial  13 (13/300)  val macro-F1 0.6429  best 0.6562  k= 10000  took     4s  elapsed   0.2 min
+16:01:44  [dt] trial  15 (14/300)  val macro-F1 0.6497  best 0.6562  k= 10000  took     5s  elapsed   0.2 min
+16:01:45  [dt] trial  16 (15/300)  val macro-F1 0.6407  best 0.6562  k= 50000  took     3s  elapsed   0.2 min
+16:01:45  [dt] trial  17 (16/300)  val macro-F1 0.6400  best 0.6562  k=  2000  took     3s  elapsed   0.2 min
+16:01:46  [dt] trial  18 (17/300)  val macro-F1 0.6348  best 0.6562  k=  2000  took     3s  elapsed   0.2 min
+16:01:49  [dt] trial  20 (18/300)  val macro-F1 0.6299  best 0.6562  k= 20000  took     3s  elapsed   0.3 min
+16:01:49  [dt] trial  19 (19/300)  val macro-F1 0.6454  best 0.6562  k= 10000  took     5s  elapsed   0.3 min
+16:01:50  [dt] trial   2 (20/300)  val macro-F1 0.6569  best 0.6569  k= 10000  took    18s  elapsed   0.3 min
+16:01:50  [dt] trial  22 (21/300)  val macro-F1 0.6545  best 0.6569  k= 10000  took     4s  elapsed   0.3 min
+16:01:53  [dt] trial  21 (22/300)  val macro-F1 0.6420  best 0.6569  k= 10000  took     7s  elapsed   0.4 min
+16:01:54  [dt] trial  23 (23/300)  val macro-F1 0.6488  best 0.6569  k=  5000  took     5s  elapsed   0.4 min
+16:01:54  [dt] trial  26 (24/300)  val macro-F1 0.6496  best 0.6569  k= 10000  took     4s  elapsed   0.4 min
+16:01:56  [dt] trial  24 (25/300)  val macro-F1 0.6719  best 0.6719  k= 10000  took     7s  elapsed   0.4 min
+16:01:58  [dt] trial  28 (26/300)  val macro-F1 0.6389  best 0.6719  k= 10000  took     4s  elapsed   0.4 min
+16:01:58  [dt] trial  11 (27/300)  val macro-F1 0.6465  best 0.6719  k= 50000  took    20s  elapsed   0.4 min
+16:02:01  [dt] trial  30 (28/300)  val macro-F1 0.6635  best 0.6719  k= 10000  took     5s  elapsed   0.5 min
+16:02:02  [dt] trial  27 (29/300)  val macro-F1 0.6463  best 0.6719  k=  5000  took     9s  elapsed   0.5 min
+16:02:03  [dt] trial  34 (30/300)  val macro-F1 0.6536  best 0.6719  k= 10000  took     1s  elapsed   0.5 min
+16:02:11  [dt] trial  25 (31/300)  val macro-F1 0.6586  best 0.6719  k= 10000  took    21s  elapsed   0.7 min
+16:02:12  [dt] trial  33 (32/300)  val macro-F1 0.6660  best 0.6719  k= 10000  took    11s  elapsed   0.7 min
+16:02:15  [dt] trial  36 (33/300)  val macro-F1 0.6314  best 0.6719  k= 10000  took     3s  elapsed   0.7 min
+16:02:15  [dt] trial  35 (34/300)  val macro-F1 0.6508  best 0.6719  k= 10000  took    12s  elapsed   0.7 min
+16:02:19  [dt] trial  37 (35/300)  val macro-F1 0.6610  best 0.6719  k=  2000  took     7s  elapsed   0.8 min
+16:02:20  [dt] trial  29 (36/300)  val macro-F1 0.6512  best 0.6719  k=  5000  took    26s  elapsed   0.8 min
+16:02:23  [dt] trial  39 (37/300)  val macro-F1 0.6657  best 0.6719  k= 10000  took     8s  elapsed   0.9 min
+16:02:28  [dt] trial  32 (39/300)  val macro-F1 0.6305  best 0.6719  k= 10000  took    29s  elapsed   1.0 min
+16:02:28  [dt] trial  41 (39/300)  val macro-F1 0.6654  best 0.6719  k=  2000  took     7s  elapsed   1.0 min
+16:02:29  [dt] trial  38 (40/300)  val macro-F1 0.6640  best 0.6719  k= 10000  took    14s  elapsed   1.0 min
+16:02:33  [dt] trial  31 (41/300)  val macro-F1 0.6606  best 0.6734  k= 10000  took    34s  elapsed   1.0 min
+16:02:33  [dt] trial  40 (43/300)  val macro-F1 0.6734  best 0.6734  k= 10000  took    13s  elapsed   1.0 min
+16:02:33  [dt] trial  42 (43/300)  val macro-F1 0.6715  best 0.6734  k= 10000  took     9s  elapsed   1.0 min
+16:02:37  [dt] trial  43 (44/300)  val macro-F1 0.6438  best 0.6734  k= 10000  took     8s  elapsed   1.1 min
+16:02:39  [dt] trial  49 (45/300)  val macro-F1 0.5795  best 0.6734  k= 10000  took     2s  elapsed   1.1 min
+16:02:41  [dt] trial  50 (46/300)  val macro-F1 0.5027  best 0.6734  k= 10000  took     2s  elapsed   1.2 min
+16:02:44  [dt] trial  47 (47/300)  val macro-F1 0.6691  best 0.6734  k= 10000  took    11s  elapsed   1.2 min
+16:02:45  [dt] trial  45 (48/300)  val macro-F1 0.6782  best 0.6782  k= 10000  took    16s  elapsed   1.2 min
+16:02:47  [dt] trial  46 (49/300)  val macro-F1 0.6643  best 0.6782  k= 10000  took    14s  elapsed   1.3 min
+16:02:49  [dt] trial  52 (50/300)  val macro-F1 0.6491  best 0.6782  k= 10000  took     5s  elapsed   1.3 min
+16:02:54  [dt] trial  53 (51/300)  val macro-F1 0.6691  best 0.6782  k=  5000  took     8s  elapsed   1.4 min
+16:02:57  [dt] trial  54 (52/300)  val macro-F1 0.6694  best 0.6782  k= 10000  took     9s  elapsed   1.4 min
+16:02:57  [dt] trial  55 (53/300)  val macro-F1 0.6763  best 0.6782  k= 10000  took     8s  elapsed   1.4 min
+16:03:01  [dt] trial  48 (54/300)  val macro-F1 0.6650  best 0.6782  k= 10000  took    27s  elapsed   1.5 min
+16:03:03  [dt] trial  56 (55/300)  val macro-F1 0.6650  best 0.6782  k=  5000  took     9s  elapsed   1.5 min
+16:03:08  [dt] trial  58 (56/300)  val macro-F1 0.6538  best 0.6782  k= 10000  took    10s  elapsed   1.6 min
+16:03:10  [dt] trial  59 (58/300)  val macro-F1 0.6646  best 0.6808  k=  2000  took     8s  elapsed   1.6 min
+16:03:10  [dt] trial  57 (58/300)  val macro-F1 0.6808  best 0.6808  k= 10000  took    12s  elapsed   1.6 min
+16:03:11  [dt] trial  51 (60/300)  val macro-F1 0.6592  best 0.6808  k= 10000  took    28s  elapsed   1.7 min
+16:03:11  [dt] trial  60 (60/300)  val macro-F1 0.6567  best 0.6808  k= 10000  took     7s  elapsed   1.7 min
+16:03:16  [dt] trial  61 (61/300)  val macro-F1 0.6528  best 0.6808  k= 10000  took     8s  elapsed   1.8 min
+16:03:21  [dt] trial  63 (62/300)  val macro-F1 0.6698  best 0.6808  k= 10000  took    10s  elapsed   1.8 min
+16:03:22  [dt] trial  44 (63/300)  val macro-F1 0.6647  best 0.6808  k= 50000  took    53s  elapsed   1.8 min
+16:03:24  [dt] trial  65 (64/300)  val macro-F1 0.6620  best 0.6808  k= 10000  took    13s  elapsed   1.9 min
+16:03:24  [dt] trial  62 (65/300)  val macro-F1 0.6518  best 0.6808  k= 10000  took    14s  elapsed   1.9 min
+16:03:27  [dt] trial  67 (66/300)  val macro-F1 0.6609  best 0.6808  k= 10000  took     6s  elapsed   1.9 min
+16:03:29  [dt] trial  71 (67/300)  val macro-F1 0.5859  best 0.6808  k= 10000  took     2s  elapsed   2.0 min
+16:03:32  [dt] trial  68 (68/300)  val macro-F1 0.6681  best 0.6808  k= 10000  took    10s  elapsed   2.0 min
+16:03:35  [dt] trial  70 (70/300)  val macro-F1 0.6611  best 0.6808  k= 10000  took    10s  elapsed   2.1 min
+16:03:35  [dt] trial  66 (70/300)  val macro-F1 0.6657  best 0.6808  k= 10000  took    17s  elapsed   2.1 min
+16:03:37  [dt] trial  69 (71/300)  val macro-F1 0.6664  best 0.6808  k= 20000  took    13s  elapsed   2.1 min
+16:03:37  [dt] trial  72 (72/300)  val macro-F1 0.6612  best 0.6808  k= 10000  took     8s  elapsed   2.1 min
+16:03:41  [dt] trial  73 (73/300)  val macro-F1 0.6749  best 0.6808  k= 10000  took     8s  elapsed   2.2 min
+16:03:43  [dt] trial  74 (75/300)  val macro-F1 0.6541  best 0.6808  k= 10000  took     8s  elapsed   2.2 min
+16:03:43  [dt] trial  75 (75/300)  val macro-F1 0.6563  best 0.6808  k=  5000  took     8s  elapsed   2.2 min
+16:03:46  [dt] trial  64 (76/300)  val macro-F1 0.6522  best 0.6808  k= 50000  took    36s  elapsed   2.3 min
+16:03:48  [dt] trial  76 (77/300)  val macro-F1 0.6527  best 0.6808  k= 10000  took    11s  elapsed   2.3 min
+16:03:52  [dt] trial  79 (78/300)  val macro-F1 0.6637  best 0.6808  k= 10000  took     8s  elapsed   2.3 min
+16:03:54  [dt] trial  80 (79/300)  val macro-F1 0.6759  best 0.6808  k= 10000  took    10s  elapsed   2.4 min
+16:03:54  [dt] trial  77 (80/300)  val macro-F1 0.6526  best 0.6808  k= 10000  took    16s  elapsed   2.4 min
+16:03:55  [dt] trial  81 (81/300)  val macro-F1 0.6674  best 0.6808  k= 10000  took     9s  elapsed   2.4 min
+16:03:57  [dt] trial  78 (82/300)  val macro-F1 0.6547  best 0.6808  k= 10000  took    16s  elapsed   2.4 min
+16:03:59  [dt] trial  82 (83/300)  val macro-F1 0.6785  best 0.6808  k= 10000  took    11s  elapsed   2.5 min
+16:04:00  [dt] trial  84 (84/300)  val macro-F1 0.6454  best 0.6808  k= 10000  took     6s  elapsed   2.5 min
+16:04:02  [dt] trial  88 (85/300)  val macro-F1 0.4957  best 0.6808  k= 10000  took     3s  elapsed   2.5 min
+16:04:04  [dt] trial  85 (86/300)  val macro-F1 0.6696  best 0.6808  k= 10000  took    10s  elapsed   2.5 min
+16:04:06  [dt] trial  83 (87/300)  val macro-F1 0.6766  best 0.6808  k= 10000  took    14s  elapsed   2.6 min
+16:04:07  [dt] trial  87 (88/300)  val macro-F1 0.6657  best 0.6808  k= 10000  took     9s  elapsed   2.6 min
+16:04:08  [dt] trial  86 (89/300)  val macro-F1 0.6649  best 0.6808  k= 10000  took    12s  elapsed   2.6 min
+16:04:10  [dt] trial  89 (90/300)  val macro-F1 0.6698  best 0.6808  k= 10000  took     9s  elapsed   2.6 min
+16:04:11  [dt] trial  90 (91/300)  val macro-F1 0.6576  best 0.6808  k= 10000  took     8s  elapsed   2.7 min
+16:04:14  [dt] trial  91 (92/300)  val macro-F1 0.6837  best 0.6837  k= 10000  took    10s  elapsed   2.7 min
+16:04:16  [dt] trial  93 (93/300)  val macro-F1 0.6692  best 0.6837  k= 10000  took     8s  elapsed   2.7 min
+16:04:17  [dt] trial  97 (94/300)  val macro-F1 0.5937  best 0.6837  k= 10000  took     3s  elapsed   2.8 min
+16:04:20  [dt] trial  92 (95/300)  val macro-F1 0.6691  best 0.6837  k= 10000  took    13s  elapsed   2.8 min
+16:04:21  [dt] trial  95 (96/300)  val macro-F1 0.6842  best 0.6842  k= 10000  took    11s  elapsed   2.8 min
+16:04:22  [dt] trial  94 (97/300)  val macro-F1 0.6710  best 0.6842  k= 10000  took    13s  elapsed   2.8 min
+16:04:24  [dt] trial  96 (98/300)  val macro-F1 0.6684  best 0.6842  k= 20000  took    13s  elapsed   2.9 min
+16:04:25  [dt] trial  98 (99/300)  val macro-F1 0.6797  best 0.6842  k= 10000  took     9s  elapsed   2.9 min
+16:04:26  [dt] trial  99 (100/300)  val macro-F1 0.6746  best 0.6842  k= 10000  took     9s  elapsed   2.9 min
+16:04:29  [dt] trial 102 (101/300)  val macro-F1 0.6790  best 0.6842  k= 10000  took     7s  elapsed   3.0 min
+16:04:32  [dt] trial 101 (102/300)  val macro-F1 0.6875  best 0.6875  k= 10000  took    11s  elapsed   3.0 min
+16:04:33  [dt] trial 100 (103/300)  val macro-F1 0.6661  best 0.6875  k= 10000  took    13s  elapsed   3.0 min
+16:04:34  [dt] trial 105 (104/300)  val macro-F1 0.6847  best 0.6875  k= 10000  took     8s  elapsed   3.0 min
+16:04:35  [dt] trial 104 (105/300)  val macro-F1 0.6727  best 0.6875  k= 10000  took     9s  elapsed   3.1 min
+16:04:37  [dt] trial 108 (106/300)  val macro-F1 0.5688  best 0.6875  k= 10000  took     3s  elapsed   3.1 min
+16:04:40  [dt] trial 109 (107/300)  val macro-F1 0.6469  best 0.6875  k= 10000  took     5s  elapsed   3.1 min
+16:04:41  [dt] trial 107 (108/300)  val macro-F1 0.6794  best 0.6875  k= 10000  took     9s  elapsed   3.2 min
+16:04:42  [dt] trial 106 (109/300)  val macro-F1 0.6707  best 0.6875  k= 20000  took    13s  elapsed   3.2 min
+16:04:44  [dt] trial 111 (110/300)  val macro-F1 0.6708  best 0.6875  k=  5000  took     7s  elapsed   3.2 min
+16:04:47  [dt] trial 112 (111/300)  val macro-F1 0.6730  best 0.6875  k= 10000  took     7s  elapsed   3.3 min
+16:04:48  [dt] trial 110 (112/300)  val macro-F1 0.6694  best 0.6875  k= 10000  took    13s  elapsed   3.3 min
+16:04:49  [dt] trial 113 (113/300)  val macro-F1 0.6624  best 0.6875  k= 10000  took     7s  elapsed   3.3 min
+16:04:50  [dt] trial 114 (114/300)  val macro-F1 0.6727  best 0.6875  k= 10000  took     7s  elapsed   3.3 min
+16:04:52  [dt] trial 103 (115/300)  val macro-F1 0.6732  best 0.6875  k= 50000  took    27s  elapsed   3.3 min
+16:04:53  [dt] trial 115 (116/300)  val macro-F1 0.6719  best 0.6875  k= 10000  took     9s  elapsed   3.4 min
+16:04:55  [dt] trial 116 (117/300)  val macro-F1 0.6739  best 0.6875  k= 10000  took     8s  elapsed   3.4 min
+16:04:56  [dt] trial 117 (118/300)  val macro-F1 0.6923  best 0.6923  k=  2000  took     8s  elapsed   3.4 min
+16:04:58  [dt] trial 118 (119/300)  val macro-F1 0.6658  best 0.6923  k= 10000  took     8s  elapsed   3.4 min
+16:05:00  [dt] trial 119 (120/300)  val macro-F1 0.6786  best 0.6923  k= 10000  took     9s  elapsed   3.5 min
+16:05:02  [dt] trial 122 (122/300)  val macro-F1 0.6463  best 0.6923  k= 10000  took     6s  elapsed   3.5 min
+16:05:02  [dt] trial 121 (122/300)  val macro-F1 0.6701  best 0.6923  k=  5000  took     8s  elapsed   3.5 min
+16:05:04  [dt] trial 120 (123/300)  val macro-F1 0.6644  best 0.6923  k= 10000  took    12s  elapsed   3.5 min
+16:05:06  [dt] trial 123 (124/300)  val macro-F1 0.6811  best 0.6923  k= 10000  took     9s  elapsed   3.6 min
+16:05:08  [dt] trial 127 (125/300)  val macro-F1 0.6587  best 0.6923  k= 10000  took     6s  elapsed   3.6 min
+16:05:10  [dt] trial 125 (126/300)  val macro-F1 0.6604  best 0.6923  k= 10000  took    10s  elapsed   3.6 min
+16:05:11  [dt] trial 126 (127/300)  val macro-F1 0.6647  best 0.6923  k= 10000  took     9s  elapsed   3.7 min
+16:05:13  [dt] trial 128 (128/300)  val macro-F1 0.6747  best 0.6923  k= 10000  took     9s  elapsed   3.7 min
+16:05:15  [dt] trial 130 (129/300)  val macro-F1 0.6702  best 0.6923  k=  5000  took     6s  elapsed   3.7 min
+16:05:16  [dt] trial 129 (132/300)  val macro-F1 0.6798  best 0.6923  k= 10000  took     9s  elapsed   3.7 min
+16:05:16  [dt] trial 132 (133/300)  val macro-F1 0.6712  best 0.6923  k=  2000  took     5s  elapsed   3.7 min
+16:05:16  [dt] trial 124 (133/300)  val macro-F1 0.6662  best 0.6923  k= 20000  took    18s  elapsed   3.7 min
+16:05:18  [dt] trial 133 (134/300)  val macro-F1 0.6751  best 0.6923  k= 10000  took     4s  elapsed   3.8 min
+16:05:20  [dt] trial 137 (135/300)  val macro-F1 0.5082  best 0.6923  k= 10000  took     3s  elapsed   3.8 min
+16:05:20  [dt] trial 138 (136/300)  val macro-F1 0.5090  best 0.6923  k= 10000  took     3s  elapsed   3.8 min
+16:05:20  [dt] trial 134 (137/300)  val macro-F1 0.6794  best 0.6923  k=  2000  took     5s  elapsed   3.8 min
+16:05:22  [dt] trial 135 (138/300)  val macro-F1 0.6739  best 0.6923  k= 10000  took     6s  elapsed   3.8 min
+16:05:22  [dt] trial 139 (139/300)  val macro-F1 0.6815  best 0.6923  k=  2000  took     5s  elapsed   3.9 min
+16:05:23  [dt] trial 136 (140/300)  val macro-F1 0.6659  best 0.6923  k= 10000  took     6s  elapsed   3.9 min
+16:05:24  [dt] trial 141 (141/300)  val macro-F1 0.6745  best 0.6923  k=  2000  took     4s  elapsed   3.9 min
+16:05:25  [dt] trial 140 (142/300)  val macro-F1 0.6810  best 0.6923  k= 10000  took     5s  elapsed   3.9 min
+16:05:25  [dt] trial 142 (143/300)  val macro-F1 0.6719  best 0.6923  k= 10000  took     5s  elapsed   3.9 min
+16:05:26  [dt] trial 144 (144/300)  val macro-F1 0.6577  best 0.6923  k=  2000  took     3s  elapsed   3.9 min
+16:05:26  [dt] trial 143 (145/300)  val macro-F1 0.6765  best 0.6923  k=  2000  took     4s  elapsed   3.9 min
+16:05:27  [dt] trial 146 (146/300)  val macro-F1 0.6798  best 0.6923  k=  2000  took     3s  elapsed   3.9 min
+16:05:29  [dt] trial 147 (147/300)  val macro-F1 0.6749  best 0.6923  k=  5000  took     3s  elapsed   4.0 min
+16:05:29  [dt] trial 149 (148/300)  val macro-F1 0.6447  best 0.6923  k= 10000  took     3s  elapsed   4.0 min
+16:05:30  [dt] trial 148 (149/300)  val macro-F1 0.6787  best 0.6923  k= 10000  took     4s  elapsed   4.0 min
+16:05:31  [dt] trial 151 (150/300)  val macro-F1 0.6805  best 0.6923  k=  2000  took     3s  elapsed   4.0 min
+16:05:32  [dt] trial 150 (151/300)  val macro-F1 0.6651  best 0.6923  k= 10000  took     6s  elapsed   4.0 min
+16:05:33  [dt] trial 152 (152/300)  val macro-F1 0.6754  best 0.6923  k=  2000  took     4s  elapsed   4.0 min
+16:05:34  [dt] trial 153 (153/300)  val macro-F1 0.6665  best 0.6923  k=  2000  took     5s  elapsed   4.0 min
+16:05:35  [dt] trial 154 (154/300)  val macro-F1 0.6721  best 0.6923  k=  2000  took     5s  elapsed   4.1 min
+16:05:36  [dt] trial 155 (155/300)  val macro-F1 0.6761  best 0.6923  k=  2000  took     4s  elapsed   4.1 min
+16:05:37  [dt] trial 156 (156/300)  val macro-F1 0.6695  best 0.6923  k= 10000  took     4s  elapsed   4.1 min
+16:05:37  [dt] trial 157 (157/300)  val macro-F1 0.6755  best 0.6923  k=  2000  took     4s  elapsed   4.1 min
+16:05:38  [dt] trial 145 (158/300)  val macro-F1 0.6852  best 0.6923  k= 50000  took    15s  elapsed   4.1 min
+16:05:40  [dt] trial 162 (159/300)  val macro-F1 0.6552  best 0.6923  k= 10000  took     2s  elapsed   4.1 min
+16:05:42  [dt] trial 159 (160/300)  val macro-F1 0.6807  best 0.6923  k= 10000  took     6s  elapsed   4.2 min
+16:05:43  [dt] trial 158 (161/300)  val macro-F1 0.6619  best 0.6923  k= 10000  took     8s  elapsed   4.2 min
+16:05:43  [dt] trial 160 (162/300)  val macro-F1 0.6647  best 0.6923  k=  2000  took     7s  elapsed   4.2 min
+16:05:46  [dt] trial 165 (163/300)  val macro-F1 0.6757  best 0.6923  k= 10000  took     4s  elapsed   4.2 min
+16:05:48  [dt] trial 161 (164/300)  val macro-F1 0.6726  best 0.6923  k= 10000  took    11s  elapsed   4.3 min
+16:05:49  [dt] trial 164 (165/300)  val macro-F1 0.6669  best 0.6923  k= 20000  took     8s  elapsed   4.3 min
+16:05:49  [dt] trial 166 (166/300)  val macro-F1 0.6579  best 0.6923  k= 10000  took     7s  elapsed   4.3 min
+16:05:50  [dt] trial 168 (167/300)  val macro-F1 0.6701  best 0.6923  k= 10000  took     4s  elapsed   4.3 min
+16:05:52  [dt] trial 167 (168/300)  val macro-F1 0.6594  best 0.6923  k= 10000  took     9s  elapsed   4.3 min
+16:05:52  [dt] trial 169 (169/300)  val macro-F1 0.6737  best 0.6923  k= 10000  took     4s  elapsed   4.3 min
+16:05:53  [dt] trial 170 (170/300)  val macro-F1 0.6858  best 0.6923  k= 10000  took     4s  elapsed   4.4 min
+16:05:55  [dt] trial 171 (171/300)  val macro-F1 0.6808  best 0.6923  k= 10000  took     5s  elapsed   4.4 min
+16:05:55  [dt] trial 163 (172/300)  val macro-F1 0.6700  best 0.6923  k= 50000  took    17s  elapsed   4.4 min
+16:05:57  [dt] trial 172 (173/300)  val macro-F1 0.6678  best 0.6923  k= 20000  took     6s  elapsed   4.4 min
+16:05:58  [dt] trial 175 (174/300)  val macro-F1 0.6610  best 0.6923  k= 10000  took     4s  elapsed   4.4 min
+16:05:59  [dt] trial 174 (175/300)  val macro-F1 0.6530  best 0.6923  k= 10000  took     7s  elapsed   4.5 min
+16:06:01  [dt] trial 173 (176/300)  val macro-F1 0.6763  best 0.6923  k= 10000  took     9s  elapsed   4.5 min
+16:06:01  [dt] trial 176 (177/300)  val macro-F1 0.6661  best 0.6923  k= 10000  took     5s  elapsed   4.5 min
+16:06:02  [dt] trial 178 (179/300)  val macro-F1 0.6718  best 0.6923  k= 10000  took     6s  elapsed   4.5 min
+16:06:02  [dt] trial 179 (179/300)  val macro-F1 0.6805  best 0.6923  k= 10000  took     5s  elapsed   4.5 min
+16:06:07  [dt] trial 182 (180/300)  val macro-F1 0.6622  best 0.6923  k= 10000  took     6s  elapsed   4.6 min
+16:06:08  [dt] trial 183 (181/300)  val macro-F1 0.6862  best 0.6923  k= 10000  took     5s  elapsed   4.6 min
+16:06:08  [dt] trial 180 (182/300)  val macro-F1 0.6629  best 0.6923  k= 10000  took     9s  elapsed   4.6 min
+16:06:12  [dt] trial 185 (183/300)  val macro-F1 0.6704  best 0.6923  k= 10000  took     5s  elapsed   4.7 min
+16:06:13  [dt] trial 187 (184/300)  val macro-F1 0.6475  best 0.6923  k= 10000  took     4s  elapsed   4.7 min
+16:06:14  [dt] trial 186 (185/300)  val macro-F1 0.6641  best 0.6923  k= 10000  took     6s  elapsed   4.7 min
+16:06:15  [dt] trial 177 (186/300)  val macro-F1 0.6650  best 0.6923  k= 50000  took    19s  elapsed   4.7 min
+16:06:17  [dt] trial 184 (187/300)  val macro-F1 0.6616  best 0.6923  k= 50000  took    14s  elapsed   4.8 min
+16:06:18  [dt] trial 188 (188/300)  val macro-F1 0.6692  best 0.6923  k= 10000  took     5s  elapsed   4.8 min
+16:06:18  [dt] trial 190 (189/300)  val macro-F1 0.6768  best 0.6923  k= 10000  took     4s  elapsed   4.8 min
+16:06:19  [dt] trial 191 (190/300)  val macro-F1 0.6773  best 0.6923  k= 10000  took     5s  elapsed   4.8 min
+16:06:21  [dt] trial 189 (191/300)  val macro-F1 0.6655  best 0.6923  k= 10000  took     8s  elapsed   4.8 min
+16:06:22  [dt] trial 194 (192/300)  val macro-F1 0.6899  best 0.6923  k=  2000  took     3s  elapsed   4.8 min
+16:06:23  [dt] trial 192 (194/300)  val macro-F1 0.6738  best 0.6923  k= 10000  took     6s  elapsed   4.9 min
+16:06:24  [dt] trial 181 (196/300)  val macro-F1 0.6741  best 0.6923  k= 50000  took    22s  elapsed   4.9 min
+16:06:24  [dt] trial 193 (196/300)  val macro-F1 0.6602  best 0.6923  k= 10000  took     5s  elapsed   4.9 min
+16:06:24  [dt] trial 195 (196/300)  val macro-F1 0.6714  best 0.6923  k= 10000  took     4s  elapsed   4.9 min
+16:06:27  [dt] trial 197 (198/300)  val macro-F1 0.6371  best 0.6923  k= 10000  took     4s  elapsed   4.9 min
+16:06:29  [dt] trial 198 (199/300)  val macro-F1 0.6723  best 0.6923  k=  2000  took     5s  elapsed   5.0 min
+16:06:32  [dt] trial 204 (200/300)  val macro-F1 0.6584  best 0.6923  k= 10000  took     3s  elapsed   5.0 min
+16:06:33  [dt] trial 199 (201/300)  val macro-F1 0.6683  best 0.6923  k= 10000  took     9s  elapsed   5.0 min
+16:06:34  [dt] trial 202 (202/300)  val macro-F1 0.6721  best 0.6923  k= 10000  took     7s  elapsed   5.0 min
+16:06:37  [dt] trial 203 (203/300)  val macro-F1 0.6772  best 0.6923  k= 10000  took    10s  elapsed   5.1 min
+16:06:38  [dt] trial 200 (204/300)  val macro-F1 0.6775  best 0.6923  k=  2000  took    14s  elapsed   5.1 min
+16:06:39  [dt] trial 201 (205/300)  val macro-F1 0.6605  best 0.6923  k= 10000  took    15s  elapsed   5.1 min
+16:06:42  [dt] trial 205 (206/300)  val macro-F1 0.6807  best 0.6923  k= 10000  took     9s  elapsed   5.2 min
+16:06:43  [dt] trial 206 (207/300)  val macro-F1 0.6789  best 0.6923  k=  2000  took     9s  elapsed   5.2 min
+16:06:44  [dt] trial 209 (208/300)  val macro-F1 0.6657  best 0.6923  k= 10000  took     5s  elapsed   5.2 min
+16:06:46  [dt] trial 208 (209/300)  val macro-F1 0.6704  best 0.6923  k= 10000  took     8s  elapsed   5.2 min
+16:06:47  [dt] trial 211 (210/300)  val macro-F1 0.6801  best 0.6923  k=  2000  took     5s  elapsed   5.3 min
+16:06:48  [dt] trial 213 (211/300)  val macro-F1 0.6146  best 0.6923  k= 50000  took     4s  elapsed   5.3 min
+16:06:50  [dt] trial 210 (212/300)  val macro-F1 0.6799  best 0.6923  k= 10000  took    10s  elapsed   5.3 min
+16:06:51  [dt] trial 212 (213/300)  val macro-F1 0.6789  best 0.6923  k= 10000  took     8s  elapsed   5.3 min
+16:06:51  [dt] trial 215 (214/300)  val macro-F1 0.6787  best 0.6923  k=  2000  took     4s  elapsed   5.3 min
+16:06:53  [dt] trial 207 (215/300)  val macro-F1 0.6617  best 0.6923  k= 10000  took    19s  elapsed   5.4 min
+16:06:54  [dt] trial 214 (216/300)  val macro-F1 0.6770  best 0.6923  k= 10000  took     8s  elapsed   5.4 min
+16:06:55  [dt] trial 216 (217/300)  val macro-F1 0.6631  best 0.6923  k= 10000  took     7s  elapsed   5.4 min
+16:06:57  [dt] trial 219 (218/300)  val macro-F1 0.6581  best 0.6923  k= 10000  took     5s  elapsed   5.4 min
+16:06:58  [dt] trial 218 (219/300)  val macro-F1 0.6764  best 0.6923  k= 10000  took     7s  elapsed   5.4 min
+16:07:00  [dt] trial 221 (220/300)  val macro-F1 0.6827  best 0.6923  k=  2000  took     5s  elapsed   5.5 min
+16:07:01  [dt] trial 217 (221/300)  val macro-F1 0.6637  best 0.6923  k= 10000  took    10s  elapsed   5.5 min
+16:07:02  [dt] trial 220 (223/300)  val macro-F1 0.6675  best 0.6923  k= 10000  took     8s  elapsed   5.5 min
+16:07:02  [dt] trial 223 (223/300)  val macro-F1 0.6796  best 0.6923  k=  2000  took     5s  elapsed   5.5 min
+16:07:04  [dt] trial 222 (224/300)  val macro-F1 0.6780  best 0.6923  k= 10000  took     8s  elapsed   5.5 min
+16:07:05  [dt] trial 224 (225/300)  val macro-F1 0.6882  best 0.6923  k=  2000  took     6s  elapsed   5.6 min
+16:07:05  [dt] trial 225 (226/300)  val macro-F1 0.6673  best 0.6923  k=  2000  took     5s  elapsed   5.6 min
+16:07:07  [dt] trial 226 (227/300)  val macro-F1 0.4631  best 0.6923  k= 10000  took     5s  elapsed   5.6 min
+16:07:07  [dt] trial 227 (228/300)  val macro-F1 0.4631  best 0.6923  k= 10000  took     5s  elapsed   5.6 min
+16:07:07  [dt] trial 228 (229/300)  val macro-F1 0.6711  best 0.6923  k=  2000  took     5s  elapsed   5.6 min
+16:07:09  [dt] trial 230 (230/300)  val macro-F1 0.6660  best 0.6923  k=  2000  took     4s  elapsed   5.6 min
+16:07:10  [dt] trial 231 (231/300)  val macro-F1 0.6698  best 0.6923  k=  2000  took     4s  elapsed   5.6 min
+16:07:11  [dt] trial 232 (232/300)  val macro-F1 0.6827  best 0.6923  k=  2000  took     4s  elapsed   5.7 min
+16:07:12  [dt] trial 233 (233/300)  val macro-F1 0.6540  best 0.6923  k= 10000  took     4s  elapsed   5.7 min
+16:07:13  [dt] trial 237 (234/300)  val macro-F1 0.6088  best 0.6923  k= 10000  took     2s  elapsed   5.7 min
+16:07:15  [dt] trial 235 (235/300)  val macro-F1 0.6602  best 0.6923  k= 10000  took     5s  elapsed   5.7 min
+16:07:15  [dt] trial 234 (236/300)  val macro-F1 0.6725  best 0.6923  k= 10000  took     7s  elapsed   5.7 min
+16:07:16  [dt] trial 238 (237/300)  val macro-F1 0.6721  best 0.6923  k=  2000  took     4s  elapsed   5.7 min
+16:07:17  [dt] trial 236 (239/300)  val macro-F1 0.6825  best 0.6923  k= 10000  took     7s  elapsed   5.8 min
+16:07:17  [dt] trial 239 (239/300)  val macro-F1 0.6729  best 0.6923  k=  2000  took     3s  elapsed   5.8 min
+16:07:19  [dt] trial 243 (240/300)  val macro-F1 0.5435  best 0.6923  k=  2000  took     1s  elapsed   5.8 min
+16:07:20  [dt] trial 241 (241/300)  val macro-F1 0.6589  best 0.6923  k= 10000  took     5s  elapsed   5.8 min
+16:07:22  [dt] trial 229 (244/300)  val macro-F1 0.6724  best 0.6923  k= 50000  took    17s  elapsed   5.8 min
+16:07:22  [dt] trial 242 (244/300)  val macro-F1 0.6829  best 0.6923  k=  2000  took     5s  elapsed   5.8 min
+16:07:22  [dt] trial 245 (244/300)  val macro-F1 0.6583  best 0.6923  k=  2000  took     3s  elapsed   5.8 min
+16:07:23  [dt] trial 244 (245/300)  val macro-F1 0.6752  best 0.6923  k= 10000  took     5s  elapsed   5.9 min
+16:07:25  [dt] trial 249 (246/300)  val macro-F1 0.6789  best 0.6923  k=  2000  took     3s  elapsed   5.9 min
+16:07:26  [dt] trial 246 (247/300)  val macro-F1 0.6765  best 0.6923  k= 10000  took     5s  elapsed   5.9 min
+16:07:27  [dt] trial 250 (248/300)  val macro-F1 0.6779  best 0.6923  k= 10000  took     4s  elapsed   5.9 min
+16:07:28  [dt] trial 248 (249/300)  val macro-F1 0.6637  best 0.6923  k= 10000  took     6s  elapsed   5.9 min
+16:07:29  [dt] trial 251 (250/300)  val macro-F1 0.6548  best 0.6923  k= 10000  took     4s  elapsed   6.0 min
+16:07:30  [dt] trial 252 (251/300)  val macro-F1 0.6808  best 0.6923  k= 10000  took     4s  elapsed   6.0 min
+16:07:31  [dt] trial 247 (252/300)  val macro-F1 0.6676  best 0.6923  k= 20000  took     9s  elapsed   6.0 min
+16:07:32  [dt] trial 240 (253/300)  val macro-F1 0.6655  best 0.6923  k= 50000  took    17s  elapsed   6.0 min
+16:07:32  [dt] trial 253 (254/300)  val macro-F1 0.6674  best 0.6923  k= 10000  took     5s  elapsed   6.0 min
+16:07:33  [dt] trial 255 (255/300)  val macro-F1 0.6771  best 0.6923  k= 10000  took     4s  elapsed   6.0 min
+16:07:36  [dt] trial 256 (256/300)  val macro-F1 0.6722  best 0.6923  k=  2000  took     6s  elapsed   6.1 min
+16:07:37  [dt] trial 258 (257/300)  val macro-F1 0.6807  best 0.6923  k=  2000  took     5s  elapsed   6.1 min
+16:07:38  [dt] trial 259 (258/300)  val macro-F1 0.6576  best 0.6923  k= 10000  took     5s  elapsed   6.1 min
+16:07:38  [dt] trial 257 (261/300)  val macro-F1 0.6683  best 0.6923  k=  5000  took     7s  elapsed   6.1 min
+16:07:38  [dt] trial 260 (261/300)  val macro-F1 0.6644  best 0.6923  k= 10000  took     4s  elapsed   6.1 min
+16:07:38  [dt] trial 254 (261/300)  val macro-F1 0.6710  best 0.6923  k= 20000  took     9s  elapsed   6.1 min
+16:07:41  [dt] trial 261 (262/300)  val macro-F1 0.6596  best 0.6923  k=  2000  took     4s  elapsed   6.2 min
+16:07:44  [dt] trial 264 (264/300)  val macro-F1 0.6768  best 0.6923  k= 10000  took     5s  elapsed   6.2 min
+16:07:44  [dt] trial 263 (264/300)  val macro-F1 0.6882  best 0.6923  k=  2000  took     5s  elapsed   6.2 min
+16:07:44  [dt] trial 262 (266/300)  val macro-F1 0.6651  best 0.6923  k=  5000  took     6s  elapsed   6.2 min
+16:07:44  [dt] trial 267 (266/300)  val macro-F1 0.6268  best 0.6923  k=  2000  took     3s  elapsed   6.2 min
+16:07:44  [dt] trial 266 (267/300)  val macro-F1 0.6669  best 0.6923  k= 10000  took     6s  elapsed   6.2 min
+16:07:46  [dt] trial 265 (268/300)  val macro-F1 0.6600  best 0.6923  k= 50000  took     8s  elapsed   6.2 min
+16:07:48  [dt] trial 269 (269/300)  val macro-F1 0.6727  best 0.6923  k=  2000  took     3s  elapsed   6.3 min
+16:07:48  [dt] trial 272 (270/300)  val macro-F1 0.6817  best 0.6923  k=  2000  took     4s  elapsed   6.3 min
+16:07:50  [dt] trial 274 (271/300)  val macro-F1 0.6007  best 0.6923  k=  2000  took     2s  elapsed   6.3 min
+16:07:50  [dt] trial 268 (272/300)  val macro-F1 0.6611  best 0.6923  k= 10000  took     6s  elapsed   6.3 min
+16:07:52  [dt] trial 270 (273/300)  val macro-F1 0.6667  best 0.6923  k= 10000  took     7s  elapsed   6.3 min
+16:07:53  [dt] trial 276 (275/300)  val macro-F1 0.6417  best 0.6923  k=  2000  took     3s  elapsed   6.4 min
+16:07:53  [dt] trial 271 (275/300)  val macro-F1 0.6702  best 0.6923  k= 10000  took     8s  elapsed   6.4 min
+16:07:53  [dt] trial 277 (277/300)  val macro-F1 0.6840  best 0.6923  k=  2000  took     3s  elapsed   6.4 min
+16:07:53  [dt] trial 275 (277/300)  val macro-F1 0.6900  best 0.6923  k=  2000  took     4s  elapsed   6.4 min
+16:07:56  [dt] trial 278 (278/300)  val macro-F1 0.6580  best 0.6923  k=  2000  took     4s  elapsed   6.4 min
+16:07:57  [dt] trial 281 (279/300)  val macro-F1 0.6765  best 0.6923  k=  2000  took     4s  elapsed   6.4 min
+16:07:58  [dt] trial 280 (280/300)  val macro-F1 0.6744  best 0.6923  k=  2000  took     5s  elapsed   6.4 min
+16:07:58  [dt] trial 282 (282/300)  val macro-F1 0.6807  best 0.6923  k=  2000  took     5s  elapsed   6.5 min
+16:08:00  [dt] trial 273 (283/300)  val macro-F1 0.6634  best 0.6923  k= 50000  took    14s  elapsed   6.5 min
+16:08:01  [dt] trial 283 (284/300)  val macro-F1 0.6603  best 0.6923  k=  2000  took     5s  elapsed   6.5 min
+16:08:03  [dt] trial 287 (285/300)  val macro-F1 0.6885  best 0.6923  k=  2000  took     4s  elapsed   6.5 min
+16:08:03  [dt] trial 285 (286/300)  val macro-F1 0.6656  best 0.6923  k= 10000  took     5s  elapsed   6.5 min
+16:08:07  [dt] trial 289 (287/300)  val macro-F1 0.6539  best 0.6923  k= 10000  took     6s  elapsed   6.6 min
+16:08:08  [dt] trial 286 (288/300)  val macro-F1 0.6706  best 0.6923  k= 10000  took     9s  elapsed   6.6 min
+16:08:10  [dt] trial 290 (289/300)  val macro-F1 0.6815  best 0.6923  k=  2000  took     6s  elapsed   6.6 min
+16:08:13  [dt] trial 292 (290/300)  val macro-F1 0.6852  best 0.6923  k=  2000  took     6s  elapsed   6.7 min
+16:08:14  [dt] trial 284 (291/300)  val macro-F1 0.6692  best 0.6923  k= 50000  took    17s  elapsed   6.7 min
+16:08:15  [dt] trial 293 (292/300)  val macro-F1 0.6601  best 0.6923  k=  2000  took     7s  elapsed   6.7 min
+16:08:15  [dt] trial 294 (293/300)  val macro-F1 0.6624  best 0.6923  k=  2000  took     5s  elapsed   6.7 min
+16:08:17  [dt] trial 288 (294/300)  val macro-F1 0.6680  best 0.6923  k= 50000  took    17s  elapsed   6.8 min
+16:08:18  [dt] trial 296 (296/300)  val macro-F1 0.6425  best 0.6923  k=  2000  took     3s  elapsed   6.8 min
+16:08:18  [dt] trial 295 (296/300)  val macro-F1 0.6827  best 0.6923  k=  2000  took     4s  elapsed   6.8 min
+16:08:19  [dt] trial 298 (297/300)  val macro-F1 0.6798  best 0.6923  k=  2000  took     3s  elapsed   6.8 min
+16:08:20  [dt] trial 299 (298/300)  val macro-F1 0.6764  best 0.6923  k=  2000  took     2s  elapsed   6.8 min
+16:08:20  [dt] trial 297 (299/300)  val macro-F1 0.6701  best 0.6923  k= 10000  took     5s  elapsed   6.8 min
+16:08:23  [dt] trial 291 (300/300)  val macro-F1 0.6659  best 0.6923  k= 50000  took    19s  elapsed   6.9 min
+16:08:23  [dt] DONE. best trial 117, val macro-F1 0.6923
+16:08:23  {
+  "study": "member4_dt",
+  "best_trial": 117,
+  "val_macro_f1": 0.6922806574376984,
+  "params": {
+    "k_features": 2000,
+    "class_weight_mode": "custom",
+    "neg_weight": 1.795760210350382,
+    "criterion": "entropy",
+    "splitter": "random",
+    "depth_limited": false,
+    "min_samples_split": 109,
+    "min_samples_leaf": 1,
+    "max_features": "0.3",
+    "prune": true,
+    "ccp_alpha": 9.617945420273403e-06
+  },
+  "user_attrs": {
+    "depth": 497,
+    "n_leaves": 1810,
+    "threshold": 0.42,
+    "val_macro_f1_at_0.5": 0.6902440458888057
+  },
+  "n_complete_trials": 300
+}
+16:08:28  [xgb] loading shared TF-IDF features and ranking them with chi2 on train
+16:08:31  [xgb] 0/80 trials already complete, running 80 more
+16:10:01  [xgb] trial   0 (1/80)  val macro-F1 0.7543  best 0.7543  k=  5000  took    90s  elapsed   1.5 min
+16:21:53  [xgb] trial   1 (2/80)  val macro-F1 0.7572  best 0.7572  k= 10000  took   712s  elapsed  13.4 min
+16:47:23  [xgb] trial   2 (3/80)  val macro-F1 0.7684  best 0.7684  k= 20000  took  1530s  elapsed  38.9 min
+16:47:45  [xgb] trial   3 (4/80)  val macro-F1 0.7369  best 0.7684  k=  2000  took    22s  elapsed  39.2 min
+16:49:56  [xgb] trial   4 (5/80)  val macro-F1 0.7008  best 0.7684  k= 10000  took   130s  elapsed  41.4 min
+16:55:45  [xgb] trial   5 (6/80)  val macro-F1 0.7474  best 0.7684  k=  5000  took   349s  elapsed  47.2 min
+17:07:33  [xgb] trial   6 (7/80)  val macro-F1 0.7637  best 0.7684  k= 10000  took   708s  elapsed  59.0 min
+17:10:57  [xgb] trial   7 (8/80)  val macro-F1 0.7501  best 0.7684  k= 10000  took   205s  elapsed  62.4 min
+17:17:40  [xgb] trial   8 (9/80)  val macro-F1 0.7404  best 0.7684  k=  5000  took   402s  elapsed  69.1 min
+17:38:58  [xgb] trial   9 (10/80)  val macro-F1 0.7654  best 0.7684  k= 20000  took  1278s  elapsed  90.4 min
+17:39:16 10 xgb trials complete, stopping search
+17:39:30  [xgb] loading shared TF-IDF features and ranking them with chi2 on train
+17:39:33  [xgb] 10/10 trials already complete, running 0 more
+17:39:33  [xgb] DONE. best trial 2, val macro-F1 0.7684
+17:39:33  {
+  "study": "member4_xgb",
+  "best_trial": 2,
+  "val_macro_f1": 0.768417045243516,
+  "params": {
+    "k_features": 20000,
+    "class_weight_mode": "none",
+    "learning_rate": 0.05956260478030898,
+    "max_depth": 8,
+    "min_child_weight": 2.5358333235759627,
+    "gamma": 0.002827585657311758,
+    "subsample": 0.798070764044508,
+    "colsample_bytree": 0.32407196478065287,
+    "reg_lambda": 4.337920697490942,
+    "reg_alpha": 0.010842262717330166
+  },
+  "user_attrs": {
+    "n_estimators": 1324,
+    "neg_weight_used": 1.0,
+    "threshold": 0.65,
+    "val_macro_f1_at_0.5": 0.741580701409745
+  },
+  "n_complete_trials": 10
+}
+17:40:12 ALL DONE

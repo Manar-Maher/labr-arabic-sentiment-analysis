@@ -1,0 +1,21 @@
+{
+  "model": "XGBoost",
+  "threshold": 0.65,
+  "k_features": 20000,
+  "selected_feature_file": "xgboost_feature_indices.npy",
+  "feature_source": "shared_tfidf (Member 3); columns ranked by chi2 on train only",
+  "predict_rule": "P(positive) >= threshold -> 1 (positive), else 0 (negative)",
+  "params": {
+    "k_features": 20000,
+    "class_weight_mode": "none",
+    "learning_rate": 0.05956260478030898,
+    "max_depth": 8,
+    "min_child_weight": 2.5358333235759627,
+    "gamma": 0.002827585657311758,
+    "subsample": 0.798070764044508,
+    "colsample_bytree": 0.32407196478065287,
+    "reg_lambda": 4.337920697490942,
+    "reg_alpha": 0.010842262717330166
+  },
+  "model_file": "xgboost.json"
+}
