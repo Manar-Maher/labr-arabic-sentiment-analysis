@@ -1,0 +1,58 @@
+{
+  "execution_mode": "saved_predictions_only",
+  "primary_metric": "macro_f1",
+  "configurations": 8,
+  "model_families": 7,
+  "metric_rows": 24,
+  "evaluation_splits": [
+    "validation",
+    "test",
+    "test_no_text_overlap"
+  ],
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "paired_comparisons": 28,
+    "limitations": "Exploratory unadjusted row intervals; repeated reviews violate independence; no superiority claim."
+  },
+  "software": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0"
+  },
+  "input_sha256": {
+    "Abdulla khaled results/complement_nb_predictions.csv": "f8cf15b5a49f5bd13711820872e25959d4c97989b8bd78dedd22b40d3a1b9c21",
+    "Abdulla khaled results/random_forest_predictions.csv": "a1354fceec4d934ef434447ec391a8d22392c155a1f5bc0f38d9fb3d2ba0cbcf",
+    "member1_results/naive_bayes_predictions.csv": "4c934194d0614557d23de8f14e317a38f81bfe0ef940fe76d17f9b7ff3257387",
+    "member2_results/logistic_regression_predictions.csv": "58fb35305faf3ad454a6226360cace2ef5af13f21f9453c673075d4ebe3188a7",
+    "member3_results/linear_svm_predictions.csv": "eff2092d62f8fb64e3fe0946570e49e85781d1893324e40e2c1bab61dc90c673",
+    "member4_results/member4_predictions.csv": "f808664edb458856b3780e1a6b5bae61151f3092c9a3186b550fff3a4357f244",
+    "preprocessed/labr_test.tsv.gz": "93e2cdd0e87d2beec774c68773a5ce76791ec2cf5066435c9af05d3224ffe0f5",
+    "preprocessed/labr_train.tsv.gz": "948ef96eb6663531bd7fc331b2c7c2c7812c2343e583c73f820a3ccc6e6c59b6",
+    "shared_splits/split_membership.csv": "e01afc3d022e1566e2405757f5d37f13bac1a4f9ea2f4a9a1c616d3749e218b5",
+    "shared_splits/split_summary.json": "d824d4418e1d903f3fede6cb546a48f9e9ff5675ce1c96d238c61bcb9ddbaf9d"
+  },
+  "output_sha256": {
+    "team_results/all_model_results.csv": "ca14ece6d6a255f79fbf336c793eb104eda9a9f83076e34753655202760f6a86",
+    "team_results/configuration_status.csv": "57fbed319e3c06fd06c972b527a0a37d27264f6c6cd1792233b54192b1ee6dde",
+    "team_results/figures/accuracy_comparison_all_splits.png": "e86ac23fcc90fbc1b14a70310aacf8e09055a9d88da111a40e977038ebd467e3",
+    "team_results/figures/confusion_matrices_test.png": "b613b22daa6065526c770b5a7c38e92074bc93b3ad44ae5ee0ffd1dfb201cfc0",
+    "team_results/figures/confusion_matrices_test_no_text_overlap.png": "0f59dddc127691737598d89792895c26272f96cf9d4ff59973159be6df8ba715",
+    "team_results/figures/confusion_matrices_validation.png": "39d71a80feeac218bdcf96b52453432573521fe889eb33fc12f3ec4e304189fd",
+    "team_results/figures/macro_f1_ci_test.png": "2b40ac23d80ccc9387e0d0b89e053e542cf96b5a8b81e1c05b8b5a55f46de952",
+    "team_results/figures/macro_f1_comparison_all_splits.png": "50db449ed20a1c15d70201a39351de476d257dd3f60d5cc5b5ea78c1ed5a22ea",
+    "team_results/figures/negative_class_comparison_test.png": "dd73bd31dc496e1aa06e44cd3f5ec01a84d0661fe1f93ec23cdff586dc2191a7",
+    "team_results/figures/official_vs_no_text_overlap_macro_f1.png": "cde346249ffab2c471afaba7464f1d06e2fb90820522f36ad95a878e2bc8266f",
+    "team_results/figures/validation_vs_test_macro_f1.png": "d740a8157ce368dbdda8f8097551b9952fee7dd0864ba0084abbbf340399389d",
+    "team_results/negative_class_results.csv": "437457ffd2af5f1751c24e51803f34d7069d96bcd7a454c167b3df8424523044",
+    "team_results/official_vs_no_text_overlap.csv": "9134233cba91351dec040a93769b4c36160eeb2f1b7cfe76342ceb27c6aae0ae",
+    "team_results/paired_test_macro_f1_differences.csv": "76fcbda15e01dfb9dacc7fdcb202363b5592ef620d6e02a52833afe5b72ff491",
+    "team_results/test_macro_f1_bootstrap_ci.csv": "013474b390fb26ebd684c2af6d8ff2c121c1b0ad2a15be4f527d6151dc88120d",
+    "team_results/validation_vs_test.csv": "3571337c734f89df6e9bfda56e36a61b3768e7a4534656625ae7c8777b2d7527"
+  }
+}

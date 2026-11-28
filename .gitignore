@@ -1,0 +1,19 @@
+# Local Python environments and generated interpreter state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter autosaves
+.ipynb_checkpoints/
+
+# Local implementation gates and pre-change snapshots
+.unlazy/
+
+# Optional generated split tables contain review text; frozen membership is tracked.
+/shared_splits/train.csv
+/shared_splits/validation.csv
+/shared_splits/test.csv
+/shared_splits/test_no_text_overlap.csv
+/shared_splits/split_manifest.csv
