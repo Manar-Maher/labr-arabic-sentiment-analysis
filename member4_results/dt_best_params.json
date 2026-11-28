@@ -1,0 +1,25 @@
+{
+  "study": "member4_dt",
+  "best_trial": 117,
+  "val_macro_f1": 0.6922806574376984,
+  "params": {
+    "k_features": 2000,
+    "class_weight_mode": "custom",
+    "neg_weight": 1.795760210350382,
+    "criterion": "entropy",
+    "splitter": "random",
+    "depth_limited": false,
+    "min_samples_split": 109,
+    "min_samples_leaf": 1,
+    "max_features": "0.3",
+    "prune": true,
+    "ccp_alpha": 9.617945420273403e-06
+  },
+  "user_attrs": {
+    "depth": 497,
+    "n_leaves": 1810,
+    "threshold": 0.42,
+    "val_macro_f1_at_0.5": 0.6902440458888057
+  },
+  "n_complete_trials": 300
+}

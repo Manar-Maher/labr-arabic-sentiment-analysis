@@ -1,0 +1,24 @@
+{
+  "study": "member4_xgb",
+  "best_trial": 2,
+  "val_macro_f1": 0.768417045243516,
+  "params": {
+    "k_features": 20000,
+    "class_weight_mode": "none",
+    "learning_rate": 0.05956260478030898,
+    "max_depth": 8,
+    "min_child_weight": 2.5358333235759627,
+    "gamma": 0.002827585657311758,
+    "subsample": 0.798070764044508,
+    "colsample_bytree": 0.32407196478065287,
+    "reg_lambda": 4.337920697490942,
+    "reg_alpha": 0.010842262717330166
+  },
+  "user_attrs": {
+    "n_estimators": 1324,
+    "neg_weight_used": 1.0,
+    "threshold": 0.65,
+    "val_macro_f1_at_0.5": 0.741580701409745
+  },
+  "n_complete_trials": 10
+}

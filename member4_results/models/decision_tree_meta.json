@@ -1,0 +1,22 @@
+{
+  "model": "Decision Tree",
+  "threshold": 0.42,
+  "k_features": 2000,
+  "selected_feature_file": "decision_tree_feature_indices.npy",
+  "feature_source": "shared_tfidf (Member 3); columns ranked by chi2 on train only",
+  "predict_rule": "P(positive) >= threshold -> 1 (positive), else 0 (negative)",
+  "params": {
+    "k_features": 2000,
+    "class_weight_mode": "custom",
+    "neg_weight": 1.795760210350382,
+    "criterion": "entropy",
+    "splitter": "random",
+    "depth_limited": false,
+    "min_samples_split": 109,
+    "min_samples_leaf": 1,
+    "max_features": "0.3",
+    "prune": true,
+    "ccp_alpha": 9.617945420273403e-06
+  },
+  "model_file": "decision_tree.joblib"
+}

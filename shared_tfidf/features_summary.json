@@ -1,0 +1,99 @@
+{
+  "description": "Shared TF-IDF features for LABR binary sentiment (0 = negative, 1 = positive).",
+  "fitted_on": "shared_splits/train.csv (text column only)",
+  "input_column": "text",
+  "vectorizer_class": "sklearn.feature_extraction.text.TfidfVectorizer",
+  "vectorizer_params": {
+    "analyzer": "word",
+    "token_pattern": "(?u)\\b\\w+\\b",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "lowercase": false,
+    "sublinear_tf": true
+  },
+  "all_vectorizer_params": {
+    "analyzer": "'word'",
+    "binary": "False",
+    "decode_error": "'strict'",
+    "dtype": "<class 'numpy.float64'>",
+    "encoding": "'utf-8'",
+    "input": "'content'",
+    "lowercase": "False",
+    "max_df": "1.0",
+    "max_features": "None",
+    "min_df": "2",
+    "ngram_range": "(1, 2)",
+    "norm": "'l2'",
+    "preprocessor": "None",
+    "smooth_idf": "True",
+    "stop_words": "None",
+    "strip_accents": "None",
+    "sublinear_tf": "True",
+    "token_pattern": "'(?u)\\\\b\\\\w+\\\\b'",
+    "tokenizer": "None",
+    "use_idf": "True",
+    "vocabulary": "None"
+  },
+  "vocabulary_size": 247204,
+  "matrix_format": "scipy.sparse CSR, float64, saved with scipy.sparse.save_npz(compressed=True)",
+  "matrices": {
+    "train": {
+      "file": "X_train.npz",
+      "row_index_file": "train_row_index.csv",
+      "shape": [
+        31623,
+        247204
+      ],
+      "nnz": 2377357
+    },
+    "validation": {
+      "file": "X_validation.npz",
+      "row_index_file": "validation_row_index.csv",
+      "shape": [
+        7906,
+        247204
+      ],
+      "nnz": 558467
+    },
+    "test": {
+      "file": "X_test.npz",
+      "row_index_file": "test_row_index.csv",
+      "shape": [
+        10211,
+        247204
+      ],
+      "nnz": 678252
+    },
+    "test_no_text_overlap": {
+      "file": "X_test_no_text_overlap.npz",
+      "row_index_file": "test_no_text_overlap_row_index.csv",
+      "shape": [
+        9314,
+        247204
+      ],
+      "nnz": 655571
+    }
+  },
+  "software": {
+    "python": "3.12.0",
+    "pandas": "3.0.1",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "sha256": {
+    "tfidf_vectorizer.joblib": "07cc78cf786b64057e0e6627aaff87e34532c470f3ae9d5b3fd0b952638fae1d",
+    "X_train.npz": "ff78c3576f5c79f8b63861aea19c3d23b3ee884442ebf87415c779b62d25b619",
+    "train_row_index.csv": "916e9b43959d5c56c060a3959c4e0119b69f71b36cbb95e148f02891bbeb2520",
+    "X_validation.npz": "1a3d08a1c480ee9d188fbab35781a85dd3ad705b1153fd20351d5bafde8cfbb2",
+    "validation_row_index.csv": "9ff398b4751008f6659bb54e89c5638917c9bffe639f744849d208fd62dbba1f",
+    "X_test.npz": "bd18cb361a291abc31a7e90cb1bbab8332f1f26a09b28ab6ffed49b61ec7a190",
+    "test_row_index.csv": "e5cfbd043822b5a423b417cca9e15897f4e599536c1ee0fea35df145303583d7",
+    "X_test_no_text_overlap.npz": "c289b81a662c6318d2890511c4c073a5f6a7f4e02269a4d2a6b87d98964538c5",
+    "test_no_text_overlap_row_index.csv": "1dc86ff7324533154d1f0b4a988760edf0ff85561ce6718d66e264b7dfd7f3f5"
+  }
+}
