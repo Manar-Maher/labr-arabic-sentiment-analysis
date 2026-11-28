@@ -11,7 +11,7 @@ Use Python 3.12 and the package versions recorded in the split summary. From
 the repository root, install the notebook dependencies and launch Jupyter.
 
 ```sh
-python -m pip install notebook "pandas==3.0.1" "scikit-learn==1.9.1"
+python -m pip install notebook "pandas==3.0.1" "scikit-learn==1.9.1" "scipy==1.18.1" "numpy==2.5.5" "joblib==1.6.0"
 python -m notebook
 ```
 
@@ -45,18 +45,49 @@ The source paths above refer to the cleaned inputs with these SHA-256 hashes.
 
 ## Run Logistic Regression
 
-After regenerating the splits, place Member 3's shared features under
-`shared_tfidf/` or update the path configuration in
-`member2_logistic_regression.ipynb`.
+The notebook uses `shared_splits/split_membership.csv` and the labels from the
+existing cleaned LABR exports. Split CSV regeneration is optional for this run.
 
-- `tfidf_vectorizer.joblib` contains the trusted fitted vectorizer from Member 3.
-- `X_train.npz` and `train_row_index.csv` contain the training features and
-  their ordered source row IDs.
-- `X_validation.npz` and `validation_row_index.csv` contain the validation
-  features and their ordered source row IDs.
+Member 3's feature artifacts come from `origin/MayaMember3` at
+`1367ecc6843786725d35d624b627c178dd70fa24`. The directory contains the fitted vectorizer, four
+sparse NPZ matrices, their ordered row-index CSVs, and `features_summary.json`.
+Use the original artifacts with the dependency versions above.
 
-Each feature row-ID CSV has one `row_index` column. Run all cells in
-`member2_logistic_regression.ipynb`. It validates the feature row order against
-the frozen splits, compares eight model settings, and selects by validation
-macro-F1. Training is skipped if those features are unavailable. The notebook
-leaves official test evaluation for the team to run later.
+From a Bash shell (including Git Bash on Windows), retrieve the directory
+without switching branches or staging the files. Run this in a checkout where
+`shared_tfidf/` is absent. Keep this local copy out of your commit.
+
+```bash
+git fetch origin
+git archive 1367ecc6843786725d35d624b627c178dd70fa24 shared_tfidf | tar -xf -
+```
+
+Open `member2_logistic_regression.ipynb` from the repository root and run
+all cells. It validates row IDs, split membership, labels, and matrix order.
+It fits on train, compares all eight settings on validation, and selects by
+validation macro-F1. The fixed model then exports predictions for Member 4.
+The notebook leaves test metrics to the team evaluation notebook.
+
+## Final results
+
+| Validation measure | Value |
+| --- | ---: |
+| Rows | 7,906 |
+| Best C | 10 |
+| Class weight | balanced |
+| Accuracy | 0.895649 |
+| Macro-F1 | 0.801751 |
+
+The validation confusion matrix, with actual labels on rows and predicted
+labels on columns in order negative then positive, is
+`[[820, 453], [372, 6261]]`.
+
+| Output under `member2_results/` | Contents |
+| --- | --- |
+| `models/logistic_regression.joblib` | Validation-selected training fit |
+| `logistic_regression_predictions.csv` | 27,431 rows across validation, test, and test_no_text_overlap |
+| `logistic_regression_validation_grid.csv` | All eight validation macro-F1 scores |
+| `logistic_regression_validation_metrics.json` | Settings, accuracy, macro-F1, class report, and confusion matrix |
+
+The predictions CSV contains only `row_index`, `split`, `label`, and
+`pred_tfidf`. Each split is exported in its frozen order.
