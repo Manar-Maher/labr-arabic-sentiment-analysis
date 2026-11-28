@@ -1,0 +1,197 @@
+{
+  "provenance": "Measured from saved predictions in the read-only audit on 2026-11-28 before integration. Member 1 predictions came from commit 298e1869c300f9705639d51e26b2682318192bf6.",
+  "rows": [
+    {
+      "configuration": "Complement NB",
+      "split": "validation",
+      "tn": 902,
+      "fp": 371,
+      "fn": 588,
+      "tp": 6045
+    },
+    {
+      "configuration": "Complement NB",
+      "split": "test",
+      "tn": 1167,
+      "fp": 503,
+      "fn": 763,
+      "tp": 7778
+    },
+    {
+      "configuration": "Complement NB",
+      "split": "test_no_text_overlap",
+      "tn": 1038,
+      "fp": 488,
+      "fn": 728,
+      "tp": 7060
+    },
+    {
+      "configuration": "Random Forest",
+      "split": "validation",
+      "tn": 843,
+      "fp": 430,
+      "fn": 831,
+      "tp": 5802
+    },
+    {
+      "configuration": "Random Forest",
+      "split": "test",
+      "tn": 1114,
+      "fp": 556,
+      "fn": 1010,
+      "tp": 7531
+    },
+    {
+      "configuration": "Random Forest",
+      "split": "test_no_text_overlap",
+      "tn": 1004,
+      "fp": 522,
+      "fn": 959,
+      "tp": 6829
+    },
+    {
+      "configuration": "Logistic Regression",
+      "split": "validation",
+      "tn": 820,
+      "fp": 453,
+      "fn": 372,
+      "tp": 6261
+    },
+    {
+      "configuration": "Logistic Regression",
+      "split": "test",
+      "tn": 1116,
+      "fp": 554,
+      "fn": 454,
+      "tp": 8087
+    },
+    {
+      "configuration": "Logistic Regression",
+      "split": "test_no_text_overlap",
+      "tn": 988,
+      "fp": 538,
+      "fn": 443,
+      "tp": 7345
+    },
+    {
+      "configuration": "Linear SVM (TF-IDF)",
+      "split": "validation",
+      "tn": 787,
+      "fp": 486,
+      "fn": 320,
+      "tp": 6313
+    },
+    {
+      "configuration": "Linear SVM (BoW)",
+      "split": "validation",
+      "tn": 866,
+      "fp": 407,
+      "fn": 532,
+      "tp": 6101
+    },
+    {
+      "configuration": "Linear SVM (TF-IDF)",
+      "split": "test",
+      "tn": 1079,
+      "fp": 591,
+      "fn": 389,
+      "tp": 8152
+    },
+    {
+      "configuration": "Linear SVM (BoW)",
+      "split": "test",
+      "tn": 1163,
+      "fp": 507,
+      "fn": 695,
+      "tp": 7846
+    },
+    {
+      "configuration": "Linear SVM (TF-IDF)",
+      "split": "test_no_text_overlap",
+      "tn": 953,
+      "fp": 573,
+      "fn": 378,
+      "tp": 7410
+    },
+    {
+      "configuration": "Linear SVM (BoW)",
+      "split": "test_no_text_overlap",
+      "tn": 1035,
+      "fp": 491,
+      "fn": 668,
+      "tp": 7120
+    },
+    {
+      "configuration": "Decision Tree",
+      "split": "validation",
+      "tn": 571,
+      "fp": 702,
+      "fn": 547,
+      "tp": 6086
+    },
+    {
+      "configuration": "XGBoost",
+      "split": "validation",
+      "tn": 712,
+      "fp": 561,
+      "fn": 366,
+      "tp": 6267
+    },
+    {
+      "configuration": "Decision Tree",
+      "split": "test",
+      "tn": 795,
+      "fp": 875,
+      "fn": 721,
+      "tp": 7820
+    },
+    {
+      "configuration": "XGBoost",
+      "split": "test",
+      "tn": 938,
+      "fp": 732,
+      "fn": 474,
+      "tp": 8067
+    },
+    {
+      "configuration": "Decision Tree",
+      "split": "test_no_text_overlap",
+      "tn": 695,
+      "fp": 831,
+      "fn": 693,
+      "tp": 7095
+    },
+    {
+      "configuration": "XGBoost",
+      "split": "test_no_text_overlap",
+      "tn": 847,
+      "fp": 679,
+      "fn": 455,
+      "tp": 7333
+    },
+    {
+      "configuration": "Multinomial NB",
+      "split": "validation",
+      "tn": 848,
+      "fp": 425,
+      "fn": 424,
+      "tp": 6209
+    },
+    {
+      "configuration": "Multinomial NB",
+      "split": "test",
+      "tn": 1094,
+      "fp": 576,
+      "fn": 540,
+      "tp": 8001
+    },
+    {
+      "configuration": "Multinomial NB",
+      "split": "test_no_text_overlap",
+      "tn": 967,
+      "fp": 559,
+      "fn": 519,
+      "tp": 7269
+    }
+  ]
+}
