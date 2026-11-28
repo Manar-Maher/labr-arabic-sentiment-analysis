@@ -1,157 +1,531 @@
-# LABR Arabic Sentiment Analysis
+# LABR | Arabic Sentiment Analysis
 
-AIS411 NLP project: classify Arabic book reviews from the imbalanced LABR binary benchmark. **Macro F1 is the primary model-comparison metric.** Label `0` is negative (1-2 stars); label `1` is positive (4-5 stars). Three-star reviews are outside the binary task.
+**AIS411 — Natural Language Processing****Project 01 — Sentiment Analysis on Imbalanced Data**
 
-The unified project contains **five members' contributions, seven model families and eight evaluated configurations**. The extra configuration is Linear SVM with Bag-of-Words (BoW). Member 5's majority-class baseline is retained as a diagnostic and is not counted among the eight configurations.
+> This pull request integrates all five members' contributions into one verified prediction-based evaluation workflow. It preserves the original trained models, predictions, shared features, and experimental results.
 
-## Contributions and source history
+## 1. Project overview
 
-| Member | Responsibility and implementation | Source commit |
-| --- | --- | --- |
-| 1 | Cleaning and EDA: `labr_eda.ipynb`, `labr_eda_preprocessing.ipynb`. Shared-feature Multinomial NB: `member1_naive_bayes.ipynb`, `member1_results/naive_bayes_predictions.csv`. | [`298e1869c300f9705639d51e26b2682318192bf6`](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/commit/298e1869c300f9705639d51e26b2682318192bf6) on `member-1`; original cleaning in [`ac7b83e`](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/commit/ac7b83e) |
-| 2 | Shared preprocessing/splits and LR: `member2_preprocessing_splitting.ipynb`, `member2_logistic_regression.ipynb`, `shared_splits/`, `member2_results/`. | [`757fa74ce27967cab0382e14195ae20974e11a37`](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/commit/757fa74ce27967cab0382e14195ae20974e11a37) on `member2-preprocessing-logistic-regression` |
-| 3 | Shared TF-IDF, BoW and SVM: `member3_feature_extraction.ipynb`, `member3_linear_svm.ipynb`, `shared_tfidf/`, `member3_results/`. | [`1367ecc6843786725d35d624b627c178dd70fa24`](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/commit/1367ecc6843786725d35d624b627c178dd70fa24) on `MayaMember3` |
-| 4 | DT, XGBoost, tuning and evaluation: `member4_decision_tree_xgboost.ipynb`, `member4_tuning.py`, `labr_evaluation.py`, original `team_model_evaluation.ipynb`, `member4_results/`. | [`e5c99617a7df95a90e742bbf05a35bbdea9c809d`](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/commit/e5c99617a7df95a90e742bbf05a35bbdea9c809d) on `Nada-4` |
-| 5 - Abdulla Khaled | RF, Complement NB, imbalance experiments, comparison and error analysis: `member5_random_forest_complement_nb.ipynb`, all seven original files in `Abdulla khaled results/`. | Local work on `abdulla-khaled-member5-models`; the notebook/results were untracked at integration start and should be committed separately from unified team integration. |
+The project compares machine learning approaches for binary sentiment classification of Arabic book reviews from LABR. The main challenge is the imbalance between positive and negative reviews. Macro F1 is the primary comparison metric because it gives both classes equal importance.
 
-Starting integration commit: `0a7b10bff8674b9fe9add9422818e69fbbbf968c`, parent `4abb1e6465effd5045533f298edfcd6cfe2fd954`. It copied Member 3/4 contributions without merging their histories. Their files are preserved. This implementation imports only Member 1's three changed files from `298e186`: preprocessing notebook, dedicated NB notebook and predictions CSV. Cleaning/export code and shared input bytes remain unchanged. Earlier standalone NB experiments remain available in Git history; the dedicated shared-feature notebook supplies the unified comparison.
+| Project statistic            |   Value |
+| ---------------------------- | ------: |
+| Cleaned reviews              |  49,740 |
+| Team members                 |       5 |
+| Sentiment classes            |       2 |
+| Model families               |       7 |
+| Evaluated configurations     |       8 |
+| Shared TF-IDF features       | 247,204 |
+| Model/split evaluation rows  |      24 |
+| Automated verification tests |   16/16 |
 
-The separate `member5-models-only` branch starts from reviewed `origin/main` at `4abb1e6465effd5045533f298edfcd6cfe2fd954` and adds exactly the Member 5 notebook and seven result files. It does not include the shared TF-IDF artifacts from Member 3 commit `1367ecc6843786725d35d624b627c178dd70fa24`, which its notebook and saved models require together with the frozen membership and cleaned exports already on that base. This dependency is also recorded in the Member 5 commit message. Use `integration/all-five-members` for the complete runnable project; the individual branch is an attribution-focused contribution, not a standalone training environment. No retraining is needed to use its existing predictions.
-
-[MEMBER2_README.md](MEMBER2_README.md), [MEMBER3_README.md](MEMBER3_README.md) and [MEMBER4_README.md](MEMBER4_README.md) retain member-specific instructions. Their historical pending/provisional statuses are superseded by the executed unified evaluation.
-
-## Project structure
+## 2. Overall architecture
 
 ```text
-preprocessed/                 Cleaned training-pool and official-test TSV.gz files
-shared_splits/                Frozen membership and split audit summary
-shared_tfidf/                 Fitted vectorizer, four matrices, row IDs and hash summary
-member1_results/              Shared-feature Multinomial NB predictions
-member2_results/              LR estimator, predictions and validation records
-member3_results/              SVM TF-IDF/BoW predictions, metrics and validation grid
-member4_results/              DT/XGBoost models, indices, thresholds, trials and figures
-Abdulla khaled results/       Seven original Member 5 files; directory retained
-team_results/                 Unified metrics, figures, comparisons and provenance
-scripts/                      Prediction-only notebook runner and integration verifier
-tests/                        Input-contract tests and pre-integration audit counts
-labr_evaluation.py            Member 4's unchanged metric definitions
-labr_team_evaluation.py       Strict registry, validation and comparison helpers
-team_model_evaluation.ipynb   Executed prediction-only unified evaluation
-member*_*.ipynb               Member implementations; Member 5 organized for readability
+LABR Arabic book reviews
+          |
+          v
+Manar: Data cleaning and EDA
+          |
+          v
+Hana: Frozen shared dataset splits
+          |
+          v
+Maya: Training-only feature extraction
+          |
+          +--> TF-IDF (shared features)
+          |        |
+          |        +--> Manar: Multinomial NB
+          |        +--> Hana: Logistic Regression
+          |        +--> Maya: Linear SVM
+          |        +--> Nada: Decision Tree + XGBoost
+          |        +--> Abdulla: Random Forest + Complement NB
+          |
+          +--> Bag of Words --> Maya: Linear SVM
+                               |
+All eight configurations -------+
+          |
+          v
+Saved predictions (six CSV files)
+          |
+          v
+Nada: Shared metric functions
+Abdulla: Unified evaluation and comparison
+          |
+          v
+Metrics | Confusion matrices | Paired comparisons
 ```
 
-`.gitignore` excludes `.venv/`, Python caches, notebook checkpoints, local integration snapshots and optional generated split tables containing review text. Member 5's notebook and results remain visible to Git. Evaluation and verification do not commit, merge, rebase, reset or push.
+Each model learns from training data, uses validation data for configuration selection, and is evaluated with the fixed test membership. Models do not depend on one another's predictions for training.
 
-## Shared data and preprocessing
+## 3. Dataset and imbalance
 
-Both cleaned files contain `row_index`, `label`, and `text`. `row_index` is the zero-based source row in `reviews.tsv`, used to join membership, matrix rows and predictions.
+| Original rating | Sentiment | Label |
+| --------------- | --------- | ----: |
+| 1–2 stars      | Negative  |     0 |
+| 3 stars         | Excluded  |    — |
+| 4–5 stars      | Positive  |     1 |
 
-| Data | Rows | Negative | Positive |
-| --- | ---: | ---: | ---: |
-| Cleaned training pool | 39,529 | 6,367 | 33,162 |
-| Shared train | 31,623 | 5,094 | 26,529 |
-| Shared validation | 7,906 | 1,273 | 6,633 |
-| Official test | 10,211 | 1,670 | 8,541 |
-| `test_no_text_overlap` | 9,314 | 1,526 | 7,788 |
+```text
+Positive  83.84%  ██████████████████████████████████
+Negative  16.16%  ███████
+```
 
-Member 1's cleaning normalizes Unicode and common Arabic letter variants while keeping `ئ`, removes tashkeel and tatweel, standardizes Arabic-Indic/Persian digits and decimal values, replaces other punctuation/symbols with spaces, shortens stretched Arabic letters and collapses adjacent repeated Arabic words. Full reviews, whole words and negation are retained. The documented original export removed 1,313 extra exact training records and three empty reviews; separate records with identical cleaned wording can remain.
+| Class    | Reviews | Percentage |
+| -------- | ------: | ---------: |
+| Positive |  41,703 |     83.84% |
+| Negative |   8,037 |     16.16% |
+| Total    |  49,740 |       100% |
 
-Member 2 selected the first fold of `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)`, grouped by exact cleaned text. **Use frozen `split_membership.csv`; do not regenerate folds for comparison.** Train and validation partition the cleaned pool and share no source row IDs or identical cleaned texts. Evaluation labels come directly from existing cleaned exports.
+A majority-class baseline achieves 83.90% validation accuracy while recalling none of the negative reviews. Its validation Macro F1 is only 45.62%, illustrating why accuracy alone is inadequate.
 
-Member 3 fitted TF-IDF on shared training text only, then transformed all evaluation splits with that same vocabulary/IDF. Settings: word unigrams/bigrams, `token_pattern=r"(?u)\b\w+\b"`, `min_df=2`, `lowercase=False`, `sublinear_tf=True`, L2 normalization, no stopword filtering. Matrices have 247,204 columns. Train/validation/test/secondary contain 30/3/9/8 zero-feature rows; these remain in evaluation. BoW uses matching tokenization, n-grams, minimum frequency and training-only fitting. DT/XGBoost retain shared TF-IDF columns ranked by chi-squared on training alone.
+## 4. Individual contributions
 
-### Official benchmark overlap
+### Member 1 — Manar: Cleaning, EDA and Multinomial Naive Bayes
 
-The official test is preserved in full. **897 of its 10,211 rows (8.7846%) match cleaned text in the full training pool**: 701 match train, 196 match validation. `test_no_text_overlap` excludes exactly these 897 rows without changing labels or fitting a new model. It is a subset of official test, not an independent benchmark.
+- Explored review text, ratings and class distribution.
+- Prepared binary labels and cleaned Arabic text using Unicode normalization, Arabic letter normalization, removal of diacritics and tatweel, digit normalization, punctuation cleaning and reduction of repeated letters/words.
+- Removed extra exact training records and empty reviews, while retaining whole words and negation.
+- Implemented Multinomial Naive Bayes using the shared TF-IDF features; selected `alpha=0.06` and `fit_prior=False` on validation.
+- Exported predictions for the unified evaluation.
 
-The historical **620 exact source-record matches** concern matching original identifiers, rating and original text. This narrower definition must not be conflated with cleaned-text matching. Raw files are absent locally, so 620 is retained as documented historical evidence rather than independently remeasured during integration.
+```text
+Raw reviews --> EDA and cleaning --> Cleaned exports
+Shared TF-IDF --> Multinomial NB --> Saved predictions
+```
 
-The cleaned pool retains 796 extra identical-text rows and 10 conflicting-label text groups (51 rows); official test retains 231 extra identical-text rows and two conflicting-label groups (14 rows). Exact-text grouping prevents training/validation group overlap. Near-duplicates and review-ID grouping cannot be fully audited from cleaned exports alone.
+**Official test:** Accuracy 89.07% | Macro F1 79.85% | Negative recall 65.51%.
 
-## Evaluated configurations
+**Files:** `labr_eda.ipynb`, `labr_eda_preprocessing.ipynb`, `member1_naive_bayes.ipynb`, `member1_results/`.
 
-All settings were selected on validation, not test. Existing artifacts and parameters are preserved; integration does not retrain or regenerate features.
+### Member 2 — Hana: Preprocessing, splitting and Logistic Regression
 
-| Configuration | Selected settings | Prediction file / column |
-| --- | --- | --- |
-| Multinomial NB | `alpha=0.06`, equal priors (`fit_prior=False`), shared TF-IDF | `member1_results/naive_bayes_predictions.csv` / `pred_tfidf` |
-| Logistic Regression | `C=10`, balanced weights, `liblinear`, shared TF-IDF | `member2_results/logistic_regression_predictions.csv` / `pred_tfidf` |
-| Linear SVM - TF-IDF | `C=1`, balanced weights | `member3_results/linear_svm_predictions.csv` / `pred_tfidf` |
-| Linear SVM - BoW | `C=0.01`, balanced weights | Same SVM CSV / `pred_bow` |
-| Decision Tree | 2,000 train-ranked features, entropy, random splitter, `min_samples_split=109`, negative weight 1.795760; threshold **0.42** | `member4_results/member4_predictions.csv` / `pred_dt` |
-| XGBoost | 20,000 train-ranked features, 1,324 trees, learning rate 0.059563, depth 8; threshold **0.65** | Same Member 4 CSV / `pred_xgb` |
-| Random Forest | 60 trees, depth 120, leaf minimum 2, balanced weights, seed 42 | `Abdulla khaled results/random_forest_predictions.csv` / `pred_tfidf` |
-| Complement NB | `alpha=0.1`, balanced training sample weights | `Abdulla khaled results/complement_nb_predictions.csv` / `pred_tfidf` |
+- Prepared the frozen training and validation membership using stratified group splitting, grouping identical cleaned texts.
+- Preserved the official test set and prepared its no-text-overlap subset.
+- Maintained consistent row identifiers and labels for all models.
+- Implemented Logistic Regression and investigated regularization and class weighting.
+- Selected `C=10`, `solver=liblinear`, and balanced class weights.
+- Exported the trained estimator and predictions.
 
-Full Member 4 settings are in `member4_results/models/*_meta.json` and `*_best_params.json`. Preserve selected-feature indices and decision thresholds when loading those models; default class predictions need not reproduce the chosen configuration.
+```text
+Cleaned training pool --> Stratified group splitting
+                         |--> Training
+                         +--> Validation
+Shared TF-IDF --> Logistic Regression --> Saved predictions
+```
 
-Every prediction file contains 27,431 rows: 7,906 validation, 10,211 test and 9,314 secondary-test rows. Required columns are `row_index`, `split`, `label`, and the registered prediction column. Repeated IDs across test and its subset are intentional. Each `(split, row_index)` must be unique, labels must match ground truth, predictions must be binary, and membership must exactly match every frozen split. Missing or invalid inputs stop evaluation.
+**Official test:** Accuracy 90.13% | Macro F1 81.51% | Negative recall 66.83%.
 
-## Current comparison
+**Files:** `member2_preprocessing_splitting.ipynb`, `member2_logistic_regression.ipynb`, `shared_splits/`, `member2_results/`.
 
-Recomputed from saved predictions using Member 4's unchanged metrics. Rows are ordered by official-test Macro F1; descriptive ranking does not establish statistically significant superiority.
+### Member 3 — Maya: Feature extraction and Linear SVM
 
-| Configuration | Validation Macro F1 | Official-test Macro F1 | No-text-overlap Macro F1 |
-| --- | ---: | ---: | ---: |
-| Linear SVM - TF-IDF | 0.800669 | 0.815500 | 0.803416 |
-| Logistic Regression | 0.801751 | 0.815111 | 0.802823 |
-| Multinomial NB | 0.801206 | 0.798517 | 0.786533 |
-| Linear SVM - BoW | 0.788495 | 0.794074 | 0.782900 |
-| Complement NB | 0.789711 | 0.786537 | 0.775665 |
-| XGBoost | 0.768417 | 0.769573 | 0.763619 |
-| Random Forest | 0.737045 | 0.746532 | 0.738848 |
-| Decision Tree | 0.692281 | 0.703231 | 0.690012 |
+- Converted Arabic text into numerical word unigram/bigram features.
+- Fitted TF-IDF and Bag of Words only on training text; transformed validation and test text without refitting.
+- Saved the shared TF-IDF vectorizer, sparse matrices, row identifiers and feature metadata.
+- Implemented Linear SVM on both representations and investigated regularization and class weighting.
+- Selected `C=1` for TF-IDF and `C=0.01` for BoW, both with balanced class weights.
 
-[all_model_results.csv](team_results/all_model_results.csv) contains all **24 configuration/split rows**: accuracy, Macro F1, macro precision/recall, both classes' precision/recall/F1/support and confusion counts. Negative performance matters because approximately 84% of reviews are positive.
+```text
+Training text --> Tokenization --> Unigrams + Bigrams
+                                    |--> TF-IDF --> Linear SVM
+                                    +--> BoW -----> Linear SVM
+```
 
-Generated outputs under `team_results/`:
+| Representation | Test accuracy | Test Macro F1 | Negative recall |
+| -------------- | ------------: | ------------: | --------------: |
+| TF-IDF         |        90.40% |        81.55% |          64.61% |
+| BoW            |        88.23% |        79.41% |          69.64% |
 
-- `configuration_status.csv`: eight input checks, paths, row counts and prediction hashes.
-- `validation_vs_test.csv`, `official_vs_no_text_overlap.csv`: all configurations' scores and signed descriptive differences.
-- `negative_class_results.csv`: negative precision, recall and F1 on all three splits.
-- `test_macro_f1_bootstrap_ci.csv`: descriptive 95% row-bootstrap intervals, 2,000 resamples, seed 42.
-- `paired_test_macro_f1_differences.csv`: paired Macro F1 intervals for all 28 configuration pairs using identical row resamples.
-- Nine PNGs in `figures/`: accuracy and Macro F1 across splits, negative-class performance, three confusion-matrix grids (24 matrices total), validation/test and official/secondary comparisons, and individual intervals.
-- `evaluation_run.json`: software versions and evaluation input/output hashes.
+**Files:** `member3_feature_extraction.ipynb`, `member3_linear_svm.ipynb`, `shared_tfidf/`, `member3_results/`.
 
-Individual interval overlap is not a test of paired differences. Paired intervals are exploratory, unadjusted for multiple comparisons and assume independent rows despite repeated/related reviews. No significant superiority claim is made. Do not use test scores or intervals to retune models.
+### Member 4 — Nada: Decision Tree, XGBoost and shared evaluation
 
-## Reproduce comparison without training
+- Implemented Decision Tree and XGBoost with training-only chi-squared feature ranking.
+- Used Optuna for hyperparameter search (300 completed DT trials and 10 completed XGBoost trials).
+- Investigated class weights and decision thresholds; selected configurations using validation Macro F1.
+- Developed shared evaluation functions, classification metrics and confusion matrices.
+- Saved estimators, selected-feature indices, thresholds and predictions.
 
-Run from the repository root with Python 3.12. The checked environment uses Python 3.12.10; direct dependency versions are pinned in [requirements-evaluation.txt](requirements-evaluation.txt).
+```text
+Shared TF-IDF --> Training-only feature ranking
+                   |--> 2,000 features --> Decision Tree
+                   +--> 20,000 features --> XGBoost
+Validation --> Optuna and threshold selection
+Final configurations --> Saved predictions
+```
+
+| Model         | Selected features | Decision threshold | Test accuracy | Test Macro F1 | Negative recall |
+| ------------- | ----------------: | -----------------: | ------------: | ------------: | --------------: |
+| Decision Tree |             2,000 |               0.42 |        84.37% |        70.32% |          47.60% |
+| XGBoost       |            20,000 |               0.65 |        88.19% |        76.96% |          56.17% |
+
+**Files:** `member4_decision_tree_xgboost.ipynb`, `member4_tuning.py`, `labr_evaluation.py`, `member4_results/`.
+
+### Member 5 — Abdulla Khaled: Random Forest, Complement NB and team integration
+
+- Loaded the shared TF-IDF features and verified feature/label alignment and data overlap.
+- Implemented a majority-class diagnostic baseline, Random Forest and Complement Naive Bayes.
+- Investigated class weighting and sample weighting without creating synthetic samples.
+- Tuned Random Forest maximum depth and Complement NB smoothing on validation.
+- Evaluated both selected models, produced classification reports and confusion matrices, and analyzed shared and model-specific errors.
+- Saved and validated both fitted estimators and predictions.
+- Integrated all eight configurations into one prediction-based comparison, preserving Nada's metric functions and each member's results.
+
+```text
+Shared TF-IDF + frozen labels
+              |
+       Integrity checks
+              |
+       Majority baseline
+              |
+      +-------+--------+
+      |                |
+Random Forest     Complement NB
+      |                |
+Class weighting   Sample weighting
+      |                |
+Depth tuning      Alpha tuning
+      |                |
+      +-------+--------+
+              |
+Final evaluation --> Error analysis --> Export
+              |
+       Unified team comparison
+```
+
+| Model         | Selected settings                                       | Test accuracy | Test Macro F1 | Negative recall |
+| ------------- | ------------------------------------------------------- | ------------: | ------------: | --------------: |
+| Random Forest | 60 trees, depth 120, min leaf 2, balanced class weights |        84.66% |        74.65% |          66.71% |
+| Complement NB | alpha 0.1, balanced sample weights                      |        87.60% |        78.65% |          69.88% |
+
+**Files:** `member5_random_forest_complement_nb.ipynb`, `Abdulla khaled results/`, `team_model_evaluation.ipynb`, `labr_team_evaluation.py`, `team_results/`.
+
+## 5. Shared data splitting
+
+```text
+                    49,740 cleaned reviews
+                    /                    \
+          Training pool                 Official test
+              39,529                        10,211
+             /      \                          |
+        31,623      7,906                Exclude 897 rows
+         Train     Validation            matching pool text
+                                               |
+                                        No-overlap test
+                                             9,314
+```
+
+| Split                |  Total | Negative | Positive | Purpose                |
+| -------------------- | -----: | -------: | -------: | ---------------------- |
+| Training             | 31,623 |    5,094 |   26,529 | Learn model parameters |
+| Validation           |  7,906 |    1,273 |    6,633 | Select configurations  |
+| Official test        | 10,211 |    1,670 |    8,541 | Final benchmark        |
+| No-text-overlap test |  9,314 |    1,526 |    7,788 | Secondary evaluation   |
+
+The secondary test is a subset, not an independent dataset. The 897 excluded rows match cleaned text in the original training pool (701 match training and 196 match validation). Training and validation share no identical cleaned texts. Near-duplicates are not fully ruled out.
+
+## 6. Shared feature extraction
+
+```text
+Training text --> Fit vectorizer --> Training matrix
+                       |
+                       +--> Saved vocabulary and IDF
+                                  |
+Validation text ----------------> Transform --> X_validation
+Official test text -------------> Transform --> X_test
+No-overlap test text -----------> Transform --> X_test_no_text_overlap
+```
+
+| TF-IDF setting             | Value         |
+| -------------------------- | ------------- |
+| Analyzer                   | Word          |
+| N-grams                    | (1, 2)        |
+| Minimum document frequency | 2             |
+| Sublinear TF               | True          |
+| Normalization              | L2            |
+| Stopword filtering         | None          |
+| Vocabulary size            | 247,204       |
+| Fit scope                  | Training only |
+
+| Matrix                 | Shape             |
+| ---------------------- | ----------------- |
+| X_train                | 31,623 × 247,204 |
+| X_validation           | 7,906 × 247,204  |
+| X_test                 | 10,211 × 247,204 |
+| X_test_no_text_overlap | 9,314 × 247,204  |
+
+All seven primary model families use the shared TF-IDF representation; Nada's models use training-selected subsets of its columns. BoW is an additional SVM configuration.
+
+## 7. Imbalance handling experiments
+
+Validation results for Abdulla's models:
+
+| Experiment        | Accuracy | Macro F1 | Negative recall |
+| ----------------- | -------: | -------: | --------------: |
+| Majority baseline |   83.90% |   45.62% |           0.00% |
+| Original RF       |   83.90% |   45.62% |           0.00% |
+| Balanced RF       |   81.82% |   71.51% |          67.24% |
+| Tuned RF          |   84.05% |   73.70% |          66.22% |
+| Original CNB      |   85.15% |   54.00% |           8.88% |
+| Balanced CNB      |   83.46% |   75.71% |          83.82% |
+| Tuned CNB         |   87.87% |   78.97% |          70.86% |
+
+```text
+Validation Macro F1 (bars scaled to 100%)
+RF original   45.62%  ██████████████████
+RF balanced   71.51%  █████████████████████████████
+RF tuned      73.70%  █████████████████████████████
+CNB original  54.00%  ██████████████████████
+CNB balanced  75.71%  ██████████████████████████████
+CNB tuned     78.97%  ████████████████████████████████
+```
+
+Weighting improves minority-class detection. The final configurations prioritize Macro F1, not maximum negative recall alone.
+
+## 8. Hyperparameter tuning
+
+### Random Forest
+
+| Maximum depth | Validation accuracy |         Macro F1 | Negative recall |
+| ------------: | ------------------: | ---------------: | --------------: |
+|            40 |              81.82% |           71.51% |          67.24% |
+|            80 |              83.52% |           73.15% |          66.38% |
+|           120 |              84.05% | **73.70%** |          66.22% |
+
+### Complement Naive Bayes
+
+| Alpha | Validation accuracy |         Macro F1 | Negative recall |
+| ----: | ------------------: | ---------------: | --------------: |
+|  0.01 |              88.35% |           76.02% |          51.69% |
+|  0.10 |              87.87% | **78.97%** |          70.86% |
+|  0.50 |              84.82% |           76.79% |          80.75% |
+|  1.00 |              83.46% |           75.71% |          83.82% |
+|  2.00 |              81.77% |           74.22% |          85.86% |
+|  5.00 |              79.17% |           71.84% |          87.43% |
+
+Selected settings are the best among the tested configurations by validation Macro F1. Test data was not used for selection.
+
+## 9. Unified evaluation
+
+```text
+Six prediction CSVs + frozen membership + true labels
+                         |
+                  Validate inputs
+                         |
+     Required columns | Binary labels | Unique IDs
+     Exact membership | All three splits | Subset consistency
+                         |
+               Shared metric functions
+                         |
+          +--------------+--------------+
+          |              |              |
+      Metric tables   Confusion      Paired bootstrap
+                      matrices       comparisons
+```
+
+Every configuration is evaluated on the same samples with the same scoring functions. Invalid or missing predictions cause evaluation to stop. The evaluator reads saved predictions and does not retrain models.
+
+## 10. Final model comparison
+
+### Official test (10,211 reviews)
+
+| Model                | Member  | Accuracy |         Macro F1 | Negative precision |  Negative recall |      Negative F1 |
+| -------------------- | ------- | -------: | ---------------: | -----------------: | ---------------: | ---------------: |
+| Linear SVM — TF-IDF | Maya    |   90.40% | **81.55%** |             73.50% |           64.61% |           68.77% |
+| Logistic Regression  | Hana    |   90.13% |           81.51% |             71.08% |           66.83% | **68.89%** |
+| Multinomial NB       | Manar   |   89.07% |           79.85% |             66.95% |           65.51% |           66.22% |
+| Linear SVM — BoW    | Maya    |   88.23% |           79.41% |             62.59% |           69.64% |           65.93% |
+| Complement NB        | Abdulla |   87.60% |           78.65% |             60.47% | **69.88%** |           64.83% |
+| XGBoost              | Nada    |   88.19% |           76.96% |             66.43% |           56.17% |           60.87% |
+| Random Forest        | Abdulla |   84.66% |           74.65% |             52.45% |           66.71% |           58.72% |
+| Decision Tree        | Nada    |   84.37% |           70.32% |             52.44% |           47.60% |           49.91% |
+
+```text
+Official test Macro F1 (bars scaled to 100%)
+SVM TF-IDF      81.55%  █████████████████████████████████
+Logistic Reg.   81.51%  █████████████████████████████████
+Multinomial NB  79.85%  ████████████████████████████████
+SVM BoW         79.41%  ████████████████████████████████
+Complement NB   78.65%  ███████████████████████████████
+XGBoost         76.96%  ███████████████████████████████
+Random Forest   74.65%  ██████████████████████████████
+Decision Tree   70.32%  ████████████████████████████
+```
+
+### Macro F1 across all evaluation splits
+
+| Model                |       Validation | Official test | No-text-overlap test |
+| -------------------- | ---------------: | ------------: | -------------------: |
+| Linear SVM — TF-IDF |           80.07% |        81.55% |               80.34% |
+| Logistic Regression  | **80.18%** |        81.51% |               80.28% |
+| Multinomial NB       |           80.12% |        79.85% |               78.65% |
+| Linear SVM — BoW    |           78.85% |        79.41% |               78.29% |
+| Complement NB        |           78.97% |        78.65% |               77.57% |
+| XGBoost              |           76.84% |        76.96% |               76.36% |
+| Random Forest        |           73.70% |        74.65% |               73.88% |
+| Decision Tree        |           69.23% |        70.32% |               69.00% |
+
+[Full evaluation metrics (24 rows)](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/all_model_results.csv)
+
+## 11. Original evaluation figures
+
+These nine figures are embedded directly from the verified integration commit. Viewers must have access to the private repository. Each figure also has a direct file link as a fallback.
+
+### Macro F1 across all splits
+
+![Macro F1 across all splits](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/macro_f1_comparison_all_splits.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/macro_f1_comparison_all_splits.png)
+
+### Accuracy across all splits
+
+![Accuracy across all splits](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/accuracy_comparison_all_splits.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/accuracy_comparison_all_splits.png)
+
+### Minority-class performance
+
+![Minority-class performance](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/negative_class_comparison_test.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/negative_class_comparison_test.png)
+
+### Official-test confusion matrices
+
+![Official-test confusion matrices](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/confusion_matrices_test.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/confusion_matrices_test.png)
+
+### Validation confusion matrices
+
+![Validation confusion matrices](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/confusion_matrices_validation.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/confusion_matrices_validation.png)
+
+### No-overlap confusion matrices
+
+![No-overlap confusion matrices](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/confusion_matrices_test_no_text_overlap.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/confusion_matrices_test_no_text_overlap.png)
+
+### Validation versus official test
+
+![Validation versus official test](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/validation_vs_test_macro_f1.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/validation_vs_test_macro_f1.png)
+
+### Official versus no-overlap test
+
+![Official versus no-overlap test](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/official_vs_no_text_overlap_macro_f1.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/official_vs_no_text_overlap_macro_f1.png)
+
+### Bootstrap confidence intervals
+
+![Bootstrap confidence intervals](../blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/macro_f1_ci_test.png?raw=true)
+
+[Open original figure](https://github.com/Manar-Maher/labr-arabic-sentiment-analysis/blob/1d43b05c06350232f9373e15cc307dc30514339a/team_results/figures/macro_f1_ci_test.png)
+
+---
+
+## 12. Error analysis
+
+Official-test confusion counts (actual labels are rows; predicted labels are columns; positive = 1):
+
+| Model               |    TN |  FP |    FN |    TP |
+| ------------------- | ----: | --: | ----: | ----: |
+| SVM TF-IDF          | 1,079 | 591 |   389 | 8,152 |
+| Logistic Regression | 1,116 | 554 |   454 | 8,087 |
+| Multinomial NB      | 1,094 | 576 |   540 | 8,001 |
+| SVM BoW             | 1,163 | 507 |   695 | 7,846 |
+| Complement NB       | 1,167 | 503 |   763 | 7,778 |
+| XGBoost             |   938 | 732 |   474 | 8,067 |
+| Random Forest       | 1,114 | 556 | 1,010 | 7,531 |
+| Decision Tree       |   795 | 875 |   721 | 7,820 |
+
+| RF/CNB error overlap | Samples |
+| -------------------- | ------: |
+| Both correct         |   8,090 |
+| Only RF wrong        |     855 |
+| Only CNB wrong       |     555 |
+| Both wrong           |     711 |
+
+CNB made 300 fewer errors than RF. Sampled errors suggest difficulties with mixed sentiment, negation, implicit sentiment, conditional expressions and ambiguous labels. These are qualitative observations, not measured causal attributions.
+
+## 13. Key findings
+
+- Linear SVM TF-IDF has the highest observed official-test Macro F1 (81.55%). Logistic Regression has the highest validation Macro F1 (80.18%) and nearly identical official-test performance (81.51%). The small test difference does not establish statistically significant superiority.
+- Complement NB has the highest official-test negative recall among the eight selected configurations (69.88%). Logistic Regression has the highest negative-class F1 (68.89%).
+- Class and sample weighting substantially improve the investigated RF and CNB baselines.
+- TF-IDF outperforms BoW in overall SVM Macro F1, while BoW recalls more negative reviews.
+- All configurations have lower Macro F1 on the no-text-overlap subset. This comparison is descriptive and does not isolate a causal effect of overlap.
+
+## 14. Repository structure
+
+```text
+labr-arabic-sentiment-analysis/
+|-- preprocessed/
+|-- shared_splits/
+|-- shared_tfidf/
+|-- member1_results/
+|-- member2_results/
+|-- member3_results/
+|-- member4_results/
+|-- Abdulla khaled results/
+|-- team_results/
+|   |-- figures/
+|   |-- all_model_results.csv
+|   |-- negative_class_results.csv
+|   +-- paired_test_macro_f1_differences.csv
+|-- scripts/
+|-- tests/
+|-- labr_evaluation.py
+|-- labr_team_evaluation.py
+|-- team_model_evaluation.ipynb
+|-- requirements-evaluation.txt
++-- README.md
+```
+
+Original notebooks and source attribution are retained; see the root README for source commits and member-specific dependencies.
+
+## 15. Reproduce evaluation
+
+Use Python 3.12 from the integrated repository root. Create the virtual environment only if one does not already exist.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-evaluation.txt
 python -B scripts/run_team_evaluation.py
-python -B -m unittest discover -s tests -p test_team_evaluation.py
 python -B scripts/verify_integration.py
 ```
 
-Create the environment only if it does not already exist. The runner uses the selected Python interpreter without modifying installed kernelspecs. It executes **only `team_model_evaluation.ipynb`**, refreshing its outputs and `team_results/`. It neither requires XGBoost/Optuna nor loads estimators, runs member training notebooks or regenerates datasets/features.
+The runner refreshes the saved-prediction evaluation outputs; it does not regenerate data/features or fit estimators. For a presentation using the already verified outputs, only the verification command is necessary.
 
-[artifact_sha256.json](team_results/artifact_sha256.json) records reference hashes of 64 preserved files, the three Member 1 imports, and Member 5's 26 retained code cells including original outputs. Default validation checks these references, prediction contracts, complete evaluated coverage, audit metrics and output provenance. It works after committing or cloning, without historical Git objects, an empty index, a fixed HEAD or local session snapshots. Binary artifact hashes remain exact. Text files may differ only by LF/CRLF line endings; numerical values and other content must remain unchanged. The stored status/provenance hashes describe the original evaluation run and are checked with that same newline-only allowance. No line-ending rewrite or `.gitattributes` migration is needed.
+## 16. Verification checklist
 
-The stricter **temporary pre-commit preservation check** is separate:
+- [X] Five members' contributions integrated.
+- [X] Seven model families and eight configurations evaluated.
+- [X] 24 metric rows verified.
+- [X] 16 automated tests passed.
+- [X] 64 protected original artifact references verified.
+- [X] Nine comparison figures and 28 paired comparisons generated.
+- [X] Fresh local clone verification passed.
+- [X] Individual contribution and integrated branches published.
+- [X] No retraining performed during integration.
+- [ ] Team review and approval.
+- [ ] Final merge into main.
 
-```powershell
-python -B scripts/verify_integration.py --scope preservation
-```
+## 17. Known limitations
 
-Run it only before the first integration commit. It requires the ignored `.unlazy/labr-integration/` session snapshot, original HEAD, empty index, byte-for-byte original files and Member 1's original Git object. It intentionally expires after committing and is excluded from default validation. The historical local `integration_manifest.json` is also kept under ignored `.unlazy/labr-integration/`, not among permanent comparison results.
+- Original raw inputs and some optional text-bearing split exports are absent.
+- Final fitted Multinomial NB and SVM estimators are not persisted in the current repository.
+- XGBoost runtime inference was not independently verified in the integration environment; its saved predictions were evaluated.
+- Estimator persistence environments differ across members.
+- Exact cleaned-text overlap and some conflicting-label text groups remain in the official benchmark.
+- Paired bootstrap intervals are exploratory, unadjusted for multiple comparisons and assume independent rows despite repeated or related reviews.
+- Verified saved-prediction evaluation does not imply full end-to-end training reproduction.
 
-Member 5 cleanup removed only original one-based cells **2, 10, 13, 14 and 31**: two blanks, code-printing diagnostics, a duplicate RF fit and a diagnostic count. Fourteen Markdown sections were added. All other code and outputs remain, including class distribution, alignment/leakage checks, majority/original/balanced experiments, tuning, evaluation, plots/reports, error analysis, exports and reload checks. Its notebook was not executed during cleanup.
+## 18. Integration status
 
-## Original-workflow reproduction and remaining gaps
-
-Full training reproduction is separate from comparison reproduction and is unnecessary for integrating current results.
-
-- **Missing raw inputs:** `reviews.tsv`, `2class-unbalanced-train.txt`, `2class-unbalanced-test.txt`, and the dataset-guide PDF referenced by EDA are absent. Obtain course-provided inputs before raw EDA/cleaning. Current comparison does not need them.
-- **Optional text-bearing split tables:** `shared_splits/train.csv`, `validation.csv`, `test.csv`, `test_no_text_overlap.csv`, and `split_manifest.csv` are intentionally local and absent. Member 3's notebooks expect them. Reconstruct rows in frozen membership order from cleaned sources if needed and verify IDs; do not silently choose new folds. The evaluator does not need these tables.
-- **Persistence gaps:** final fitted Multinomial NB and SVM estimators are absent. Saved predictions suffice for evaluation. Recover fitted objects from original authors if needed before considering retraining. LR, DT, XGBoost, RF and Complement NB artifacts are present.
-- **Artifact environments differ:** shared metadata records Python 3.12.0, scikit-learn 1.9.1, pandas 3.0.1, scipy 1.18.1, numpy 2.5.5 and joblib 1.6.0. Checked evaluation uses pandas 3.1.1. Member 4 records Python 3.10/scikit-learn 1.6.1/XGBoost 3.2.0. Scikit-learn does not support persisted estimators across differing versions; use original environments for reliable artifact reproduction ([official guidance](https://scikit-learn.org/stable/model_persistence.html)).
-- **Audited inference coverage:** saved LR/RF/Complement NB/DT reproduced all stored predictions. DT emitted a 1.6.1-to-1.9.1 version warning. XGBoost JSON, 20,000 indices and 1,324 trees were verified structurally; runtime inference was not checked because XGBoost is absent locally. XGBoost and Optuna are unnecessary for this evaluator.
-- **Tuning history:** Member 4's database has 300 completed DT trials, 10 completed XGBoost trials and one unfinished XGBoost trial. Saved settings use completed trials. Do not restart searches to generate comparisons.
-
-Source commits and original member notebooks preserve attribution. This local implementation does not generate the academic report or presentation or publish repository changes.
+**Ready for team review.** The integrated branch `integration/all-five-members` contains the complete evaluation workflow. The separate `member5-models-only` branch records Abdulla's eight contribution files and depends on shared TF-IDF artifacts for training. Final merge requires team approval.
