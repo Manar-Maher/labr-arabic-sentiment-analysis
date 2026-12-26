@@ -1,0 +1,4 @@
+model,variant,split,n,selected_on_validation,accuracy,macro_f1,weighted_f1
+Ordinal Logistic Regression ensemble,ordinal_lr_stemming_ensemble,validation,9807,True,0.48149281125726523,0.44425337506682433,0.48425015667083376
+Ordinal Logistic Regression ensemble,ordinal_lr_stemming_ensemble,test,12651,True,0.5001976128369299,0.46667289386459593,0.5036993830086609
+Ordinal Logistic Regression ensemble,ordinal_lr_stemming_ensemble,diagnostic_test,11363,True,0.4713543958461674,0.43589780010999135,0.47507156309843773

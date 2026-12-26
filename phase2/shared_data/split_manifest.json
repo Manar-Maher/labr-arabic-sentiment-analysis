@@ -1,0 +1,368 @@
+{
+  "allowed_ratings": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "class_mapping": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5
+  },
+  "cleaning": {
+    "policy": "Approved notebook normalization; no truncation or stopword removal",
+    "quality_before_exclusions": {
+      "blank_cleaned_texts": 1,
+      "conflicting_cleaned_text_groups": 135,
+      "extra_cleaned_texts": 2524,
+      "extra_exact_records": 1574,
+      "missing_fields": 0,
+      "ratings": {
+        "1": 2337,
+        "2": 4197,
+        "3": 9841,
+        "4": 15216,
+        "5": 19015
+      },
+      "repeated_review_ids": 1989,
+      "rows": 50606,
+      "words": {
+        "max": 3267,
+        "median": 30.0,
+        "p95": 205.0
+      }
+    },
+    "quality_by_prepared_split": {
+      "pool": {
+        "blank_cleaned_texts": 0,
+        "conflicting_cleaned_text_groups": 135,
+        "extra_cleaned_texts": 950,
+        "extra_exact_records": 0,
+        "missing_fields": 0,
+        "ratings": {
+          "1": 2271,
+          "2": 4068,
+          "3": 9543,
+          "4": 14752,
+          "5": 18397
+        },
+        "repeated_review_ids": 415,
+        "rows": 49031,
+        "words": {
+          "max": 3267,
+          "median": 31.0,
+          "p95": 209.0
+        }
+      },
+      "test": {
+        "blank_cleaned_texts": 2,
+        "conflicting_cleaned_text_groups": 33,
+        "extra_cleaned_texts": 254,
+        "extra_exact_records": 99,
+        "missing_fields": 0,
+        "ratings": {
+          "1": 602,
+          "2": 1088,
+          "3": 2360,
+          "4": 3838,
+          "5": 4763
+        },
+        "repeated_review_ids": 112,
+        "rows": 12651,
+        "words": {
+          "max": 2664,
+          "median": 30.0,
+          "p95": 209.0
+        }
+      },
+      "train": {
+        "blank_cleaned_texts": 0,
+        "conflicting_cleaned_text_groups": 113,
+        "extra_cleaned_texts": 765,
+        "extra_exact_records": 0,
+        "missing_fields": 0,
+        "ratings": {
+          "1": 1817,
+          "2": 3254,
+          "3": 7635,
+          "4": 11801,
+          "5": 14717
+        },
+        "repeated_review_ids": 326,
+        "rows": 39224,
+        "words": {
+          "max": 3267,
+          "median": 31.0,
+          "p95": 210.0
+        }
+      },
+      "validation": {
+        "blank_cleaned_texts": 0,
+        "conflicting_cleaned_text_groups": 22,
+        "extra_cleaned_texts": 185,
+        "extra_exact_records": 0,
+        "missing_fields": 0,
+        "ratings": {
+          "1": 454,
+          "2": 814,
+          "3": 1908,
+          "4": 2951,
+          "5": 3680
+        },
+        "repeated_review_ids": 89,
+        "rows": 9807,
+        "words": {
+          "max": 2903,
+          "median": 32.0,
+          "p95": 204.0
+        }
+      }
+    },
+    "training_only_exclusions": true
+  },
+  "cleaning_exclusions": {
+    "blank": 1,
+    "exact_copies": 1574
+  },
+  "dataset": "LABR official five-class unbalanced",
+  "diagnostic": {
+    "membership": {
+      "class_distribution": {
+        "1": {
+          "count": 554,
+          "percentage": 4.8754730265
+        },
+        "2": {
+          "count": 986,
+          "percentage": 8.677285928
+        },
+        "3": {
+          "count": 2159,
+          "percentage": 19.0002640148
+        },
+        "4": {
+          "count": 3434,
+          "percentage": 30.22089237
+        },
+        "5": {
+          "count": 4230,
+          "percentage": 37.2260846607
+        }
+      },
+      "ordered_row_index_sha256": "e7f9a31bd3180cc2100d3df62a3e295e49e887f19be48cc5bdb6b2e8fce63202",
+      "rows": 11363
+    },
+    "selection": "diagnostic_eligible == True",
+    "subset_of": "test"
+  },
+  "format_version": 1,
+  "implementation_sha256": {
+    "labr_eda_preprocessing.ipynb": "8d9cdf0b04d7477a551910cf4e5ac5e6ff48a7320b277cd34d8f228f2879f97f",
+    "phase2/labr_phase2.py": "a016a357bb5ac447e1150b947ccf350f06b9e5a30d047d590687b5b5451fb286"
+  },
+  "input_features": [
+    "text"
+  ],
+  "input_sha256": {
+    "5class-unbalanced-test.txt": "11d8b95f099e0210a3fca91f178886137133c8e24322adce74286b80af25284f",
+    "5class-unbalanced-train.txt": "cda1d2b817b8042847a0c35521527c2ed77df9cf5fdd3bcd50a103777e38fa63",
+    "reviews.tsv": "a72f1b8ece766c918dfdb3c31c2a2da4f408dd2f69a24aef5187c85f313edb04"
+  },
+  "limitations": [
+    "Official test retains known overlaps; its score is not leakage-free.",
+    "The secondary test excludes known ID/text matches, not unmeasured near-duplicates."
+  ],
+  "membership_hash_definition": "SHA-256 of ASCII decimal row_index values, one per LF, including final LF",
+  "official_test_membership_sha256": "c9fcfecf9f509cb03901c05b928ebd406d05d6e6efcb6f885af54a54aad7c757",
+  "official_test_overlap": {
+    "both_criteria_matches": 793,
+    "comparison": "Cleaned training pool (training + validation), not excluded training rows",
+    "counts": {
+      "any_known_matches": 1288,
+      "cleaned_text_matches": 1071,
+      "review_id_matches": 1010
+    },
+    "criteria": [
+      "same review_id",
+      "identical nonblank cleaned text"
+    ]
+  },
+  "official_training_membership_sha256": "c6ed219a42ca2b3ba62107bacf841d88035977b7e10966ab1da57fd07553202c",
+  "provenance_only": [
+    "row_index",
+    "review_id"
+  ],
+  "row_index_definition": "Zero-based position in original reviews.tsv",
+  "schema": {
+    "columns": {
+      "test": [
+        "row_index",
+        "review_id",
+        "rating",
+        "text",
+        "diagnostic_eligible"
+      ],
+      "train": [
+        "row_index",
+        "review_id",
+        "rating",
+        "text"
+      ],
+      "validation": [
+        "row_index",
+        "review_id",
+        "rating",
+        "text"
+      ]
+    },
+    "dtypes": {
+      "diagnostic_eligible": "bool",
+      "rating": "int64",
+      "review_id": "int64",
+      "row_index": "int64",
+      "text": "string"
+    },
+    "serialization": {
+      "doublequote": true,
+      "encoding": "utf-8",
+      "gzip_compresslevel": 9,
+      "gzip_filename": "",
+      "gzip_mtime": 0,
+      "index": false,
+      "lineterminator": "\n",
+      "quotechar": "\"",
+      "quoting": "QUOTE_MINIMAL",
+      "separator": "\t"
+    }
+  },
+  "sizes": {
+    "cleaned_training_pool": 49031,
+    "diagnostic_test": 11363,
+    "official_training": 50606,
+    "original_corpus": 63257,
+    "removed_blank_training": 1,
+    "removed_exact_training_copies": 1574,
+    "test": 12651,
+    "train": 39224,
+    "validation": 9807
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.10",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "zlib": "1.3.1"
+  },
+  "split_method": {
+    "fold": 0,
+    "group_keys": [
+      "review_id",
+      "nonblank cleaned text"
+    ],
+    "groups": 47668,
+    "n_splits": 5,
+    "name": "StratifiedGroupKFold",
+    "seed": 42
+  },
+  "splits": {
+    "test": {
+      "bytes": 2328844,
+      "class_distribution": {
+        "1": {
+          "count": 602,
+          "percentage": 4.7585171133
+        },
+        "2": {
+          "count": 1088,
+          "percentage": 8.6001106632
+        },
+        "3": {
+          "count": 2360,
+          "percentage": 18.6546518062
+        },
+        "4": {
+          "count": 3838,
+          "percentage": 30.3375227255
+        },
+        "5": {
+          "count": 4763,
+          "percentage": 37.6491976919
+        }
+      },
+      "file": "test.tsv.gz",
+      "ordered_row_index_sha256": "c9fcfecf9f509cb03901c05b928ebd406d05d6e6efcb6f885af54a54aad7c757",
+      "rows": 12651,
+      "sha256": "85e2fb6db98b9f3d4570cbb544362c8c81fe6be4d75c364bd5915bfdc0a7a807"
+    },
+    "train": {
+      "bytes": 7319410,
+      "class_distribution": {
+        "1": {
+          "count": 1817,
+          "percentage": 4.632367938
+        },
+        "2": {
+          "count": 3254,
+          "percentage": 8.2959412605
+        },
+        "3": {
+          "count": 7635,
+          "percentage": 19.4651233938
+        },
+        "4": {
+          "count": 11801,
+          "percentage": 30.0861717316
+        },
+        "5": {
+          "count": 14717,
+          "percentage": 37.5203956761
+        }
+      },
+      "file": "train.tsv.gz",
+      "ordered_row_index_sha256": "f64ba8cd7f52ddc9e7b51e6911ca548af991e3eab45aca702620ab6c8ed76d97",
+      "rows": 39224,
+      "sha256": "337171359dbc2cfe6b9c9c5cec4e43d7273eee9553b937295b786c7c419255e8"
+    },
+    "validation": {
+      "bytes": 1794378,
+      "class_distribution": {
+        "1": {
+          "count": 454,
+          "percentage": 4.6293463852
+        },
+        "2": {
+          "count": 814,
+          "percentage": 8.3001937392
+        },
+        "3": {
+          "count": 1908,
+          "percentage": 19.4554909758
+        },
+        "4": {
+          "count": 2951,
+          "percentage": 30.090751504
+        },
+        "5": {
+          "count": 3680,
+          "percentage": 37.5242173957
+        }
+      },
+      "file": "validation.tsv.gz",
+      "ordered_row_index_sha256": "82db42cef678248912014f17413eb8ee113f58db69917501d6f860b77f07933a",
+      "rows": 9807,
+      "sha256": "be42b2ed4e11a56872baee43a31c230970b714a38fc8d831c144e46239067c0a"
+    }
+  },
+  "target": "rating",
+  "training_validation_shared": {
+    "cleaned_texts": 0,
+    "linked_groups": 0,
+    "review_ids": 0,
+    "row_indices": 0
+  }
+}

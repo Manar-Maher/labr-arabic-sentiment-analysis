@@ -1,0 +1,4 @@
+model,variant,accuracy,macro_f1,weighted_f1
+Logistic Regression,unweighted,0.4986167101414908,0.442204728309049,0.4898686817447797
+Logistic Regression,balanced,0.4828076831870998,0.4455804347285749,0.4847161629407507
+Ordinal Logistic Regression ensemble,ordinal_lr_stemming_ensemble,0.5001976128369299,0.46667289386459593,0.5036993830086609
