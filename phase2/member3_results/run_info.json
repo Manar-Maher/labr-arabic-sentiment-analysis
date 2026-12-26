@@ -1,0 +1,29 @@
+{
+  "selection_metric": "validation_macro_f1",
+  "bow_input_transform": "L2 normalization of CountVectorizer counts; no IDF",
+  "solver_dual": false,
+  "tol": 0.001,
+  "max_iter": 3000,
+  "selected": {
+    "tfidf": {
+      "variant": "balanced",
+      "C": 0.1
+    },
+    "bow": {
+      "variant": "balanced",
+      "C": 0.1
+    }
+  },
+  "split_sha256": {
+    "train": "337171359dbc2cfe6b9c9c5cec4e43d7273eee9553b937295b786c7c419255e8",
+    "validation": "be42b2ed4e11a56872baee43a31c230970b714a38fc8d831c144e46239067c0a",
+    "test": "85e2fb6db98b9f3d4570cbb544362c8c81fe6be4d75c364bd5915bfdc0a7a807"
+  },
+  "software": {
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3"
+  }
+}
