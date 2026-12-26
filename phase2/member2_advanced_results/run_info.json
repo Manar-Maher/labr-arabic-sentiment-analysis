@@ -1,0 +1,23 @@
+{
+  "selection_metric": "validation_macro_f1",
+  "selection_protocol": "Exploratory validation search; locked configuration retrained; previous official test already viewed.",
+  "seed": 42,
+  "word_C": 3,
+  "stem_C": 1,
+  "weight_exponent": 0.5,
+  "word_bias": 0.25,
+  "final_bias": 0.15,
+  "word_mixture": 0.5,
+  "split_hashes": {
+    "train": "337171359dbc2cfe6b9c9c5cec4e43d7273eee9553b937295b786c7c419255e8",
+    "validation": "be42b2ed4e11a56872baee43a31c230970b714a38fc8d831c144e46239067c0a",
+    "test": "85e2fb6db98b9f3d4570cbb544362c8c81fe6be4d75c364bd5915bfdc0a7a807"
+  },
+  "software": {
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  }
+}
