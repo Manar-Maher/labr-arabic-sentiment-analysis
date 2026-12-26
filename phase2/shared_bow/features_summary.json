@@ -1,0 +1,70 @@
+{
+  "representation": "bow",
+  "fitted_on": "phase2/shared_data/train.tsv.gz",
+  "vectorizer_params": {
+    "analyzer": "word",
+    "token_pattern": "(?u)\\b\\w+\\b",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "lowercase": false
+  },
+  "ratings": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "matrices": {
+    "train": {
+      "shape": [
+        39224,
+        309510
+      ],
+      "nnz": 3086102,
+      "empty_rows": 26
+    },
+    "validation": {
+      "shape": [
+        9807,
+        309510
+      ],
+      "nnz": 687047,
+      "empty_rows": 8
+    },
+    "test": {
+      "shape": [
+        12651,
+        309510
+      ],
+      "nnz": 889543,
+      "empty_rows": 13
+    }
+  },
+  "diagnostic_rows": 11363,
+  "split_sha256": {
+    "train": "337171359dbc2cfe6b9c9c5cec4e43d7273eee9553b937295b786c7c419255e8",
+    "validation": "be42b2ed4e11a56872baee43a31c230970b714a38fc8d831c144e46239067c0a",
+    "test": "85e2fb6db98b9f3d4570cbb544362c8c81fe6be4d75c364bd5915bfdc0a7a807"
+  },
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "sha256": {
+    "X_train.npz": "a7aaf937c9bcffaeefd2ff21b4ab424d5f923f845796c938f8a977a962045ac0",
+    "X_validation.npz": "f30d4d4784de13adcf6454b79be1af118c01bd837f15261fac9c7d71325299ff",
+    "X_test.npz": "3b22bfb55af7aa81baf626469e95f47adf54f320849e3e2b0505876194b981cc",
+    "train_row_index.csv": "320e4e43e075a72aa82c9514d43c1c25a00ddaf4345ad687f22e9a3b27537a43",
+    "test_row_index.csv": "97734141665d14765a70f09bc349236c38b13c57dcf99161f7519a4c98d8dafe",
+    "bow_vectorizer.joblib": "5bf72b18e5c66a267b13b42dcaab6beb0b2874019eb6eb69a7d566274dd369ee",
+    "validation_row_index.csv": "45c797a38bbf7260a1aa5b5efe21c0f4393cb6af96a14d52d5ddf96f25278d23"
+  }
+}
