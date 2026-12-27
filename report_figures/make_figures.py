@@ -1,7 +1,8 @@
 """Draw the report figures from the team's saved results (run from the repo root).
 
 Reads the phase2_combined branch with git, so no branch switch is needed.
-Nothing is retrained. AraBERT is left out until its result files are shared.
+Nothing is retrained. AraBERT has reported scores only (no predictions yet), so it
+appears in figure 3 but not in the per-rating or confusion figures.
 """
 import io
 import subprocess
@@ -49,7 +50,11 @@ lr = read(P2 + "member2_results/logistic_regression_predictions.csv")
 olr = read(P2 + "member2_advanced_results/advanced_logistic_regression_predictions.csv")
 svm = read(P2 + "member3_results/linear_svm_predictions.csv")
 m4 = read(P2 + "member4_results/member4_predictions.csv")
+mar = read(P2 + "member1_marbert_results/marbert_weighted_predictions.csv")
+nb = read(P2 + "member1_results/naive_bayes_predictions.csv")
 preds = {
+    "MARBERT": mar,
+    "Naive Bayes": nb[nb.variant == "uniform"],
     "Ordinal Logistic Regression": olr,
     "Linear SVM (TF-IDF)": svm[(svm.representation == "tfidf") & (svm.variant == "balanced")],
     "Logistic Regression": lr[lr.variant == "balanced"],
@@ -66,7 +71,10 @@ for name, d in preds.items():
                  "weighted_f1": f1_score(d.rating, d.prediction, average="weighted"),
                  **{f"f1_rating_{r}": v for r, v in zip(R, f)}})
 p2 = pd.DataFrame(rows).sort_values("macro_f1", ascending=False, ignore_index=True)
-p2.to_csv(OUT / "phase2_test_scores.csv", index=False)
+ara = read(P2 + "member5_results/model_comparison.csv").query("model == 'AraBERT v02' and split == 'test'").iloc[0]
+scores = pd.concat([pd.DataFrame([{"model": "AraBERT*", **ara[["accuracy", "macro_f1", "weighted_f1"]]}]), p2], ignore_index=True)
+scores = scores.sort_values("macro_f1", ascending=False, ignore_index=True)
+scores.to_csv(OUT / "phase2_test_scores.csv", index=False)
 
 # 1. rating distribution
 train = read(P2 + "shared_data/train.tsv.gz", sep="\t", compression="gzip", keep_default_na=False, usecols=["rating"])
@@ -88,15 +96,15 @@ hbars(ax, p1.name, p1.macro_f1 * 100, "Phase 1 (two classes): Macro-F1 on the of
 save(fig, "fig2_phase1_models.png")
 
 # 3. Phase 2 models
-fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.3), sharey=True)
-q = p2.iloc[::-1]
+fig, axes = plt.subplots(1, 3, figsize=(10.5, 4.3), sharey=True)
+q = scores.iloc[::-1]
 for ax, col, title in zip(axes, ("accuracy", "macro_f1", "weighted_f1"), ("Accuracy, %", "Macro-F1, %", "Weighted-F1, %")):
     hbars(ax, q.model, q[col] * 100, title, 60)
 save(fig, "fig3_phase2_models.png")
 
 # 4. F1 per rating
 M = p2[[f"f1_rating_{r}" for r in R]].to_numpy() * 100
-fig, ax = plt.subplots(figsize=(7, 3.6))
+fig, ax = plt.subplots(figsize=(7, 4.4))
 ax.imshow(M, cmap=CMAP, vmin=0, vmax=80, aspect="auto")
 for i in range(M.shape[0]):
     for j in range(5):
@@ -107,7 +115,7 @@ ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
 save(fig, "fig4_f1_per_rating.png")
 
 # 5. confusion matrices
-show = ["Ordinal Logistic Regression", "Linear SVM (TF-IDF)", "XGBoost", "Decision Tree"]
+show = ["MARBERT", "Ordinal Logistic Regression", "Linear SVM (TF-IDF)", "XGBoost"]
 fig, axes = plt.subplots(2, 2, figsize=(9, 8.6))
 for ax, name in zip(axes.ravel(), show):
     cm = confusion_matrix(preds[name].rating, preds[name].prediction, labels=R)
