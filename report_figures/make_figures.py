@@ -1,8 +1,7 @@
 """Draw the report figures from the team's saved results (run from the repo root).
 
-Reads the phase2_combined branch with git, so no branch switch is needed.
-Nothing is retrained. AraBERT has reported scores only (no predictions yet), so it
-appears in figure 3 but not in the per-rating or confusion figures.
+Reads the committed files of the current branch. Nothing is retrained: every
+Phase 2 test score is recomputed from the saved predictions.
 """
 import io
 import subprocess
@@ -16,7 +15,7 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
-OUT, BRANCH, R = Path("report_figures"), "phase2_combined", [1, 2, 3, 4, 5]
+OUT, BRANCH, R = Path("report_figures"), "HEAD", [1, 2, 3, 4, 5]
 BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e7e7e7"
 CMAP = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#cce3fd", "#84b9f3", "#257de0", "#0e3d7e"])
 plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED,
@@ -52,7 +51,11 @@ svm = read(P2 + "member3_results/linear_svm_predictions.csv")
 m4 = read(P2 + "member4_results/member4_predictions.csv")
 mar = read(P2 + "member1_marbert_results/marbert_weighted_predictions.csv")
 nb = read(P2 + "member1_results/naive_bayes_predictions.csv")
+ara = read(P2 + "member5_results/test_predictions.csv").rename(columns={"arabert_prediction": "prediction"})
+cnb = read(P2 + "member5_results/cnb_predictions.csv")
 preds = {
+    "AraBERT": ara.assign(split="test"),
+    "Complement Naive Bayes": cnb,
     "MARBERT": mar,
     "Naive Bayes": nb[nb.variant == "uniform"],
     "Ordinal Logistic Regression": olr,
@@ -71,10 +74,25 @@ for name, d in preds.items():
                  "weighted_f1": f1_score(d.rating, d.prediction, average="weighted"),
                  **{f"f1_rating_{r}": v for r, v in zip(R, f)}})
 p2 = pd.DataFrame(rows).sort_values("macro_f1", ascending=False, ignore_index=True)
-ara = read(P2 + "member5_results/model_comparison.csv").query("model == 'AraBERT v02' and split == 'test'").iloc[0]
-scores = pd.concat([pd.DataFrame([{"model": "AraBERT*", **ara[["accuracy", "macro_f1", "weighted_f1"]]}]), p2], ignore_index=True)
-scores = scores.sort_values("macro_f1", ascending=False, ignore_index=True)
+scores = p2
 scores.to_csv(OUT / "phase2_test_scores.csv", index=False)
+
+# paired bootstrap over the test reviews: 95% interval of the Macro-F1 difference
+rng, truth = np.random.default_rng(42), ara.rating.to_numpy()
+aligned = {k: d.set_index("row_index").prediction.loc[ara.row_index].to_numpy() for k, d in preds.items()}
+
+
+def macro(p, i):
+    cm = np.bincount((truth[i] - 1) * 5 + p[i] - 1, minlength=25).reshape(5, 5)
+    return (2 * np.diag(cm) / (cm.sum(0) + cm.sum(1))).mean()
+
+
+draws, everything, boot = [rng.integers(0, len(truth), len(truth)) for _ in range(2000)], np.arange(len(truth)), []
+for a, b in (("AraBERT", "MARBERT"), ("AraBERT", "Ordinal Logistic Regression"), ("MARBERT", "Ordinal Logistic Regression")):
+    lo, hi = np.percentile([macro(aligned[a], i) - macro(aligned[b], i) for i in draws], [2.5, 97.5])
+    boot.append({"model_a": a, "model_b": b, "macro_f1_difference": macro(aligned[a], everything) - macro(aligned[b], everything),
+                 "ci_low": lo, "ci_high": hi, "resamples": 2000, "seed": 42})
+pd.DataFrame(boot).to_csv(OUT / "phase2_bootstrap.csv", index=False)
 
 # 1. rating distribution
 train = read(P2 + "shared_data/train.tsv.gz", sep="\t", compression="gzip", keep_default_na=False, usecols=["rating"])
@@ -104,7 +122,7 @@ save(fig, "fig3_phase2_models.png")
 
 # 4. F1 per rating
 M = p2[[f"f1_rating_{r}" for r in R]].to_numpy() * 100
-fig, ax = plt.subplots(figsize=(7, 4.4))
+fig, ax = plt.subplots(figsize=(7, 4.8))
 ax.imshow(M, cmap=CMAP, vmin=0, vmax=80, aspect="auto")
 for i in range(M.shape[0]):
     for j in range(5):
@@ -115,7 +133,7 @@ ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
 save(fig, "fig4_f1_per_rating.png")
 
 # 5. confusion matrices
-show = ["MARBERT", "Ordinal Logistic Regression", "Linear SVM (TF-IDF)", "XGBoost"]
+show = ["AraBERT", "MARBERT", "Ordinal Logistic Regression", "XGBoost"]
 fig, axes = plt.subplots(2, 2, figsize=(9, 8.6))
 for ax, name in zip(axes.ravel(), show):
     cm = confusion_matrix(preds[name].rating, preds[name].prediction, labels=R)
@@ -133,7 +151,7 @@ save(fig, "fig5_confusion_matrices.png")
 # 6. comparison with Aly & Atiya (2013), Tables 3 and 4, best unbalanced SVM
 s = p1[p1.name == "Linear SVM (TF-IDF)"].iloc[0]
 w1 = (s.f1_negative * s.support_negative + s.f1_positive * s.support_positive) / s.n
-best = p2.iloc[0]
+best = p2[p2.model == "MARBERT"].iloc[0]  # best Macro-F1 on validation
 panels = [("Phase 1: two classes", (91.0, 90.1), (s.accuracy * 100, w1 * 100), "Linear SVM (TF-IDF)"),
           ("Phase 2: five classes", (50.3, 49.1), (best.accuracy * 100, best.weighted_f1 * 100), best.model)]
 fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), sharey=True)
