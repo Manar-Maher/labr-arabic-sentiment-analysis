@@ -1,0 +1,17 @@
+{
+  "model": "UBC-NLP/MARBERTv2",
+  "beta": 4,
+  "class_weights": "balanced",
+  "selection_metric": "validation_macro_f1",
+  "best_epoch": 2,
+  "epochs": 10,
+  "max_length": 256,
+  "batch_size": 16,
+  "learning_rate": 2e-05,
+  "seed": 42,
+  "split_sha256": {
+    "train": "337171359dbc2cfe6b9c9c5cec4e43d7273eee9553b937295b786c7c419255e8",
+    "validation": "be42b2ed4e11a56872baee43a31c230970b714a38fc8d831c144e46239067c0a",
+    "test": "85e2fb6db98b9f3d4570cbb544362c8c81fe6be4d75c364bd5915bfdc0a7a807"
+  }
+}
