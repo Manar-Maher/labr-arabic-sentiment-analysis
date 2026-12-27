@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
-from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
 
 OUT, BRANCH, R = Path("report_figures"), "HEAD", [1, 2, 3, 4, 5]
 BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e7e7e7"
@@ -77,6 +77,13 @@ p2 = pd.DataFrame(rows).sort_values("macro_f1", ascending=False, ignore_index=Tr
 scores = p2
 scores.to_csv(OUT / "phase2_test_scores.csv", index=False)
 
+# precision, recall and F1 of every rating
+per_class = []
+for name in p2.model:
+    parts = precision_recall_fscore_support(preds[name].rating, preds[name].prediction, labels=R)
+    per_class += [{"model": name, "rating": r, "precision": a, "recall": b, "f1": c, "reviews": n} for r, a, b, c, n in zip(R, *parts)]
+pd.DataFrame(per_class).to_csv(OUT / "phase2_per_class.csv", index=False)
+
 # paired bootstrap over the test reviews: 95% interval of the Macro-F1 difference
 rng, truth = np.random.default_rng(42), ara.rating.to_numpy()
 aligned = {k: d.set_index("row_index").prediction.loc[ara.row_index].to_numpy() for k, d in preds.items()}
@@ -132,21 +139,42 @@ ax.set_title("Phase 2: F1 per rating on the official test, %")
 ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
 save(fig, "fig4_f1_per_rating.png")
 
-# 5. confusion matrices
+# 5. confusion matrices: four models in the text, the other six in the appendix
+def confusion_grid(names, rows, size, file):
+    fig, axes = plt.subplots(rows, 2, figsize=size)
+    for ax, name in zip(axes.ravel(), names):
+        cm = confusion_matrix(preds[name].rating, preds[name].prediction, labels=R)
+        pct = cm / cm.sum(1, keepdims=True) * 100
+        ax.imshow(pct, cmap=CMAP, vmin=0, vmax=100)
+        for i in range(5):
+            for j in range(5):
+                ax.text(j, i, f"{pct[i, j]:.0f}%\n{cm[i, j]:,}", ha="center", va="center", fontsize=8.5,
+                        color="white" if pct[i, j] > 60 else INK)
+        ax.set_xticks(range(5), R); ax.set_yticks(range(5), R)
+        ax.set(title=name, xlabel="Predicted rating", ylabel="True rating")
+        ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
+    save(fig, file)
+
+
 show = ["AraBERT", "MARBERT", "Ordinal Logistic Regression", "XGBoost"]
-fig, axes = plt.subplots(2, 2, figsize=(9, 8.6))
-for ax, name in zip(axes.ravel(), show):
-    cm = confusion_matrix(preds[name].rating, preds[name].prediction, labels=R)
+confusion_grid(show, 2, (9, 8.6), "fig5_confusion_matrices.png")
+confusion_grid([m for m in p2.model if m not in show], 3, (9, 12.9), "fig7_confusion_other_models.png")
+
+# Phase 1 confusion matrices
+fig, axes = plt.subplots(2, 4, figsize=(10.5, 5.6))
+for ax, (_, q) in zip(axes.ravel(), p1.iloc[::-1].iterrows()):
+    cm = np.array([[q.tn, q.fp], [q.fn, q.tp]]).astype(int) if q.tn + q.fp == q.support_negative else np.array([[q.tp, q.fn], [q.fp, q.tn]]).astype(int)
+    assert cm[0].sum() == q.support_negative and cm[1].sum() == q.support_positive
     pct = cm / cm.sum(1, keepdims=True) * 100
     ax.imshow(pct, cmap=CMAP, vmin=0, vmax=100)
-    for i in range(5):
-        for j in range(5):
-            ax.text(j, i, f"{pct[i, j]:.0f}%\n{cm[i, j]:,}", ha="center", va="center", fontsize=8.5,
+    for i in range(2):
+        for j in range(2):
+            ax.text(j, i, f"{pct[i, j]:.0f}%\n{cm[i, j]:,}", ha="center", va="center", fontsize=9.5,
                     color="white" if pct[i, j] > 60 else INK)
-    ax.set_xticks(range(5), R); ax.set_yticks(range(5), R)
-    ax.set(title=name, xlabel="Predicted rating", ylabel="True rating")
+    ax.set_xticks([0, 1], ["Neg.", "Pos."]); ax.set_yticks([0, 1], ["Neg.", "Pos."])
+    ax.set_title(q["name"].replace("Multinomial Naive", "Naive"), fontsize=10); ax.set(xlabel="Predicted", ylabel="True")
     ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
-save(fig, "fig5_confusion_matrices.png")
+save(fig, "fig8_phase1_confusion.png")
 
 # 6. comparison with Aly & Atiya (2013), Tables 3 and 4, best unbalanced SVM
 s = p1[p1.name == "Linear SVM (TF-IDF)"].iloc[0]
