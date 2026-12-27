@@ -1,0 +1,25 @@
+{
+  "params": {
+    "n_estimators": 300,
+    "learning_rate": 0.15,
+    "max_depth": 6,
+    "min_child_weight": 2.5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.3,
+    "reg_lambda": 4.0,
+    "reg_alpha": 0.01,
+    "max_bin": 64
+  },
+  "rounds_used": 300,
+  "model": "xgb",
+  "k_features": 10000,
+  "class_weights": {
+    "1": 2.077846563180515,
+    "2": 1.5526807319727578,
+    "3": 1.0136462481741146,
+    "4": 0.8153264523882878,
+    "5": 0.7300982257032979
+  },
+  "seed": 42,
+  "fit_seconds": 250.5
+}

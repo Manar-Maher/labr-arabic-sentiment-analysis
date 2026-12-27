@@ -1,0 +1,24 @@
+{
+  "params": {
+    "criterion": "gini",
+    "splitter": "best",
+    "max_depth": 60,
+    "min_samples_leaf": 5,
+    "min_samples_split": 20,
+    "max_features": 0.3,
+    "ccp_alpha": 1e-05
+  },
+  "depth": 60,
+  "n_leaves": 2319,
+  "model": "dt",
+  "k_features": 5000,
+  "class_weights": {
+    "1": 4.317446340121078,
+    "2": 2.4108174554394592,
+    "3": 1.027478716437459,
+    "4": 0.6647572239640709,
+    "5": 0.5330434191751037
+  },
+  "seed": 42,
+  "fit_seconds": 3.3
+}
