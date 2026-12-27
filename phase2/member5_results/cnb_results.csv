@@ -1,0 +1,4 @@
+model,representation,variant,alpha,norm,split,n,selected_on_validation,accuracy,macro_f1,weighted_f1
+Complement Naive Bayes,tfidf,unweighted,0.1,False,validation,9807,True,0.44825124910778014,0.38001064808718316,0.4384436897480055
+Complement Naive Bayes,tfidf,unweighted,0.1,False,test,12651,True,0.4833609991305035,0.4232507982534865,0.4761429221288379
+Complement Naive Bayes,tfidf,unweighted,0.1,False,diagnostic_test,11363,True,0.4461849863592361,0.38159975714163946,0.43772959777359094
