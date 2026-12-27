@@ -1,0 +1,142 @@
+"""Draw the report figures from the team's saved results (run from the repo root).
+
+Reads the phase2_combined branch with git, so no branch switch is needed.
+Nothing is retrained. AraBERT is left out until its result files are shared.
+"""
+import io
+import subprocess
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
+
+OUT, BRANCH, R = Path("report_figures"), "phase2_combined", [1, 2, 3, 4, 5]
+BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e7e7e7"
+CMAP = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#cce3fd", "#84b9f3", "#257de0", "#0e3d7e"])
+plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED,
+                     "ytick.color": INK, "axes.edgecolor": "#c2c2c2", "axes.spines.top": False,
+                     "axes.spines.right": False, "axes.titlesize": 11, "axes.titlelocation": "left"})
+
+
+def read(path, **kw):
+    raw = subprocess.run(["git", "show", f"{BRANCH}:{path}"], capture_output=True, check=True).stdout
+    return pd.read_csv(io.BytesIO(raw), **kw)
+
+
+def save(fig, name):
+    fig.tight_layout()
+    fig.savefig(OUT / name, dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def hbars(ax, names, values, title, xmax):
+    bars = ax.barh(names, values, height=0.6, color=BLUE)
+    ax.bar_label(bars, fmt="%.1f", padding=3, color=INK, fontsize=9)
+    ax.set(xlim=(0, xmax), title=title)
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.tick_params(length=0)
+
+
+# ---- Phase 2 scores, recomputed from predictions
+P2 = "phase2/"
+lr = read(P2 + "member2_results/logistic_regression_predictions.csv")
+olr = read(P2 + "member2_advanced_results/advanced_logistic_regression_predictions.csv")
+svm = read(P2 + "member3_results/linear_svm_predictions.csv")
+m4 = read(P2 + "member4_results/member4_predictions.csv")
+preds = {
+    "Ordinal Logistic Regression": olr,
+    "Linear SVM (TF-IDF)": svm[(svm.representation == "tfidf") & (svm.variant == "balanced")],
+    "Logistic Regression": lr[lr.variant == "balanced"],
+    "Linear SVM (BoW)": svm[(svm.representation == "bow") & (svm.variant == "balanced")],
+    "XGBoost": m4[m4.model == "XGBoost"],
+    "Decision Tree": m4[m4.model == "Decision Tree"],
+}
+preds = {k: v[v.split == "test"] for k, v in preds.items()}
+rows = []
+for name, d in preds.items():
+    assert len(d) == 12651
+    f = f1_score(d.rating, d.prediction, labels=R, average=None)
+    rows.append({"model": name, "accuracy": accuracy_score(d.rating, d.prediction), "macro_f1": f.mean(),
+                 "weighted_f1": f1_score(d.rating, d.prediction, average="weighted"),
+                 **{f"f1_rating_{r}": v for r, v in zip(R, f)}})
+p2 = pd.DataFrame(rows).sort_values("macro_f1", ascending=False, ignore_index=True)
+p2.to_csv(OUT / "phase2_test_scores.csv", index=False)
+
+# 1. rating distribution
+train = read(P2 + "shared_data/train.tsv.gz", sep="\t", compression="gzip", keep_default_na=False, usecols=["rating"])
+n = train.rating.value_counts().sort_index()
+fig, ax = plt.subplots(figsize=(6, 3.5))
+bars = ax.bar(n.index, n.values, width=0.6, color=BLUE)
+ax.bar_label(bars, [f"{v:,}\n({v / n.sum():.1%})" for v in n], padding=3, color=INK, fontsize=9)
+ax.set(xlabel="Star rating", title=f"Training reviews per rating (n = {n.sum():,})", ylim=(0, n.max() * 1.2))
+ax.set_yticks([]); ax.spines["left"].set_visible(False); ax.tick_params(length=0)
+save(fig, "fig1_rating_distribution.png")
+
+# 2. Phase 1 models
+p1 = read("team_results/all_model_results.csv")
+p1 = p1[p1.split == "test"].copy()
+p1["name"] = [f"{m} ({f})" if "SVM" in m else m for m, f in zip(p1.model, p1.features)]
+p1 = p1.sort_values("macro_f1")
+fig, ax = plt.subplots(figsize=(7, 3.6))
+hbars(ax, p1.name, p1.macro_f1 * 100, "Phase 1 (two classes): Macro-F1 on the official test, %", 95)
+save(fig, "fig2_phase1_models.png")
+
+# 3. Phase 2 models
+fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.3), sharey=True)
+q = p2.iloc[::-1]
+for ax, col, title in zip(axes, ("accuracy", "macro_f1", "weighted_f1"), ("Accuracy, %", "Macro-F1, %", "Weighted-F1, %")):
+    hbars(ax, q.model, q[col] * 100, title, 60)
+save(fig, "fig3_phase2_models.png")
+
+# 4. F1 per rating
+M = p2[[f"f1_rating_{r}" for r in R]].to_numpy() * 100
+fig, ax = plt.subplots(figsize=(7, 3.6))
+ax.imshow(M, cmap=CMAP, vmin=0, vmax=80, aspect="auto")
+for i in range(M.shape[0]):
+    for j in range(5):
+        ax.text(j, i, f"{M[i, j]:.1f}", ha="center", va="center", color="white" if M[i, j] > 55 else INK)
+ax.set_xticks(range(5), [f"{r} star" + "s" * (r > 1) for r in R]); ax.set_yticks(range(len(p2)), p2.model)
+ax.set_title("Phase 2: F1 per rating on the official test, %")
+ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
+save(fig, "fig4_f1_per_rating.png")
+
+# 5. confusion matrices
+show = ["Ordinal Logistic Regression", "Linear SVM (TF-IDF)", "XGBoost", "Decision Tree"]
+fig, axes = plt.subplots(2, 2, figsize=(9, 8.6))
+for ax, name in zip(axes.ravel(), show):
+    cm = confusion_matrix(preds[name].rating, preds[name].prediction, labels=R)
+    pct = cm / cm.sum(1, keepdims=True) * 100
+    ax.imshow(pct, cmap=CMAP, vmin=0, vmax=100)
+    for i in range(5):
+        for j in range(5):
+            ax.text(j, i, f"{pct[i, j]:.0f}%\n{cm[i, j]:,}", ha="center", va="center", fontsize=8.5,
+                    color="white" if pct[i, j] > 60 else INK)
+    ax.set_xticks(range(5), R); ax.set_yticks(range(5), R)
+    ax.set(title=name, xlabel="Predicted rating", ylabel="True rating")
+    ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
+save(fig, "fig5_confusion_matrices.png")
+
+# 6. comparison with Aly & Atiya (2013), Tables 3 and 4, best unbalanced SVM
+s = p1[p1.name == "Linear SVM (TF-IDF)"].iloc[0]
+w1 = (s.f1_negative * s.support_negative + s.f1_positive * s.support_positive) / s.n
+best = p2.iloc[0]
+panels = [("Phase 1: two classes", (91.0, 90.1), (s.accuracy * 100, w1 * 100), "Linear SVM (TF-IDF)"),
+          ("Phase 2: five classes", (50.3, 49.1), (best.accuracy * 100, best.weighted_f1 * 100), best.model)]
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), sharey=True)
+for ax, (title, paper, ours, model) in zip(axes, panels):
+    x = np.arange(2)
+    for off, vals, c, lab in ((-0.18, paper, BLUE, "Aly & Atiya (2013), SVM"), (0.18, ours, ORANGE, "Our best model")):
+        b = ax.bar(x + off, vals, width=0.33, color=c, label=lab)
+        ax.bar_label(b, fmt="%.1f", padding=3, color=INK, fontsize=9)
+    ax.set_xticks(x, ["Accuracy", "Weighted-F1"]); ax.set_yticks([]); ax.set_ylim(0, 105)
+    ax.set_title(f"{title}, %\nOurs: {model}"); ax.spines["left"].set_visible(False); ax.tick_params(length=0)
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.07))
+save(fig, "fig6_paper_comparison.png")
+print(p2.round(4).to_string()); print("phase 1 SVM", round(s.accuracy, 4), "weighted F1", round(w1, 4))
